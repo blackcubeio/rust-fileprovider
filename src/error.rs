@@ -39,6 +39,15 @@ pub enum FileProviderError {
     /// `UnableToListContents`: a symbolic link met by a listing is one of its reasons, where the PHP chains a
     /// `SymbolicLinkEncountered`.
     UnableToListContents(String),
+    /// Whether a file is there cannot be told — `UnableToCheckFileExistence`.
+    UnableToCheckFileExistence(String),
+    /// Whether a directory is there cannot be told — `UnableToCheckDirectoryExistence`.
+    UnableToCheckDirectoryExistence(String),
+    /// A filesystem is given neither credentials nor a key and a secret — `InvalidConfigurationException`.
+    InvalidConfiguration(String),
+    /// What an S3 refused and that no error of Flysystem wraps — the `S3Exception` the PHP lets through when the
+    /// placeholder of a directory cannot be deleted.
+    S3(String),
 }
 
 impl FileProviderError {
@@ -113,6 +122,35 @@ impl FileProviderError {
         ))
     }
 
+    /// A copy that failed for a reason the message does not tell — `UnableToCopyFile::fromLocationTo()`.
+    pub fn unable_to_copy_file_from_location_to(source: &str, destination: &str) -> FileProviderError {
+        FileProviderError::UnableToCopyFile(format!("Unable to copy file from {source} to {destination}"))
+    }
+
+    /// A move that failed because of the copy or of the deletion it is made of: it takes their message —
+    /// `UnableToMoveFile::fromLocationTo()`.
+    pub fn unable_to_move_file_because_of(previous: &FileProviderError) -> FileProviderError {
+        FileProviderError::UnableToMoveFile(previous.message().to_string())
+    }
+
+    pub fn unable_to_check_file_existence(path: &str) -> FileProviderError {
+        FileProviderError::UnableToCheckFileExistence(format!("Unable to check existence for: {path}"))
+    }
+
+    pub fn unable_to_check_directory_existence(path: &str) -> FileProviderError {
+        FileProviderError::UnableToCheckDirectoryExistence(format!("Unable to check existence for: {path}"))
+    }
+
+    /// Neither credentials nor a key and a secret.
+    pub fn missing_credentials() -> FileProviderError {
+        FileProviderError::InvalidConfiguration("Either credentials or key/secret pair must be provided".to_string())
+    }
+
+    /// What an S3 refused, as it tells it.
+    pub fn s3(reason: &str) -> FileProviderError {
+        FileProviderError::S3(reason.to_string())
+    }
+
     pub fn unable_to_retrieve_mime_type(location: &str, reason: &str) -> FileProviderError {
         FileProviderError::unable_to_retrieve_metadata(location, "mime_type", reason)
     }
@@ -169,6 +207,10 @@ impl FileProviderError {
             FileProviderError::UnableToRetrieveMetadata(_) => "UnableToRetrieveMetadata",
             FileProviderError::UnableToSetVisibility(_) => "UnableToSetVisibility",
             FileProviderError::UnableToListContents(_) => "UnableToListContents",
+            FileProviderError::UnableToCheckFileExistence(_) => "UnableToCheckFileExistence",
+            FileProviderError::UnableToCheckDirectoryExistence(_) => "UnableToCheckDirectoryExistence",
+            FileProviderError::InvalidConfiguration(_) => "InvalidConfigurationException",
+            FileProviderError::S3(_) => "S3Exception",
         }
     }
 
@@ -189,7 +231,11 @@ impl FileProviderError {
             | FileProviderError::UnableToCopyFile(message)
             | FileProviderError::UnableToRetrieveMetadata(message)
             | FileProviderError::UnableToSetVisibility(message)
-            | FileProviderError::UnableToListContents(message) => message,
+            | FileProviderError::UnableToListContents(message)
+            | FileProviderError::UnableToCheckFileExistence(message)
+            | FileProviderError::UnableToCheckDirectoryExistence(message)
+            | FileProviderError::InvalidConfiguration(message)
+            | FileProviderError::S3(message) => message,
         }
     }
 }

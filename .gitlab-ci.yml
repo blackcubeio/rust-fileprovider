@@ -1,6 +1,7 @@
 # CI — blackcube-fileprovider (Rust)
 # Crate publié sur crates.io (publication manuelle, `cargo publish`). La CI vérifie le format, le lint et joue les
-# tests (les Cests et les mesures de blackcube/fileprovider, sur un vrai dossier du disque du job).
+# tests (les Cests et les mesures de blackcube/fileprovider, sur un vrai dossier du disque du job). FILESYSTEM_TYPE
+# n'est pas posé : la CI reste en local, les cas qui demandent un S3 ne se jouent qu'avec FILESYSTEM_TYPE=s3.
 
 default:
   image: rust:1.99-slim-bookworm

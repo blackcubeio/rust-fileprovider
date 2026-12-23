@@ -1,0 +1,1144 @@
+{
+    "php": "8.2.34",
+    "flysystem": "3.36.0",
+    "flysystemAwsS3": "3.35.3",
+    "awsSdk": "3.411.0",
+    "mimeTypeDetection": "1.17.0",
+    "cases": {
+        "readFile": {
+            "result": "content"
+        },
+        "readDirectory": {
+            "error": {
+                "name": "UnableToReadFile",
+                "message": "Unable to read file from location: dir. Error executing \"GetObject\" on \"{endpoint}/{bucket}/{prefix}/dir\"; AWS HTTP error:\nNoSuchKey (client): The specified key does not exist."
+            }
+        },
+        "readStreamDirectory": {
+            "error": {
+                "name": "UnableToReadFile",
+                "message": "Unable to read file from location: dir. Error executing \"GetObject\" on \"{endpoint}/{bucket}/{prefix}/dir\"; AWS HTTP error:\nNoSuchKey (client): The specified key does not exist."
+            }
+        },
+        "readMissing": {
+            "error": {
+                "name": "UnableToReadFile",
+                "message": "Unable to read file from location: missing.txt. Error executing \"GetObject\" on \"{endpoint}/{bucket}/{prefix}/missing.txt\"; AWS HTTP error:\nNoSuchKey (client): The specified key does not exist."
+            }
+        },
+        "readStreamMissing": {
+            "error": {
+                "name": "UnableToReadFile",
+                "message": "Unable to read file from location: missing.txt. Error executing \"GetObject\" on \"{endpoint}/{bucket}/{prefix}/missing.txt\"; AWS HTTP error:\nNoSuchKey (client): The specified key does not exist."
+            }
+        },
+        "writeUnderFile": {
+            "result": [
+                true,
+                true,
+                true
+            ]
+        },
+        "writeOverDirectory": {
+            "result": [
+                true,
+                true,
+                "x"
+            ]
+        },
+        "writeEmptyPath": {
+            "result": null
+        },
+        "writeEmptyPathKeys": {
+            "result": [
+                "",
+                "dir",
+                "dir/file.txt",
+                "dir/file.txt/child.txt"
+            ]
+        },
+        "writeOverExisting": {
+            "result": "short"
+        },
+        "writeEmptyContents": {
+            "result": [
+                true,
+                0
+            ]
+        },
+        "writeStream": {
+            "result": "stream content"
+        },
+        "readStream": {
+            "result": "stream content"
+        },
+        "writeBinary": {
+            "result": true
+        },
+        "directoryExistsRootEmpty": {
+            "result": false
+        },
+        "directoryExistsRoot": {
+            "result": true
+        },
+        "fileExistsFile": {
+            "result": true
+        },
+        "fileExistsMissing": {
+            "result": false
+        },
+        "fileExistsOnDirectory": {
+            "result": false
+        },
+        "fileExistsOnPlaceholder": {
+            "result": false
+        },
+        "directoryExistsImplicit": {
+            "result": true
+        },
+        "directoryExistsPlaceholder": {
+            "result": true
+        },
+        "directoryExistsOnFile": {
+            "result": false
+        },
+        "directoryExistsMissing": {
+            "result": false
+        },
+        "directoryExistsNamePrefix": {
+            "result": false
+        },
+        "has": {
+            "result": [
+                true,
+                true,
+                true,
+                false
+            ]
+        },
+        "fileSizeFile": {
+            "result": 5
+        },
+        "fileSizeDirectory": {
+            "error": {
+                "name": "UnableToRetrieveMetadata",
+                "message": "Unable to retrieve the file_size for file at location: m. Error executing \"HeadObject\" on \"{endpoint}/{bucket}/{prefix}/m\"; AWS HTTP error:\nNotFound (client): 404 Not Found"
+            }
+        },
+        "fileSizePlaceholder": {
+            "error": {
+                "name": "UnableToRetrieveMetadata",
+                "message": "Unable to retrieve the file_size for file at location: placeholder. Error executing \"HeadObject\" on \"{endpoint}/{bucket}/{prefix}/placeholder\"; AWS HTTP error:\nNotFound (client): 404 Not Found"
+            }
+        },
+        "fileSizeMissing": {
+            "error": {
+                "name": "UnableToRetrieveMetadata",
+                "message": "Unable to retrieve the file_size for file at location: missing.txt. Error executing \"HeadObject\" on \"{endpoint}/{bucket}/{prefix}/missing.txt\"; AWS HTTP error:\nNotFound (client): 404 Not Found"
+            }
+        },
+        "lastModifiedFileIsInt": {
+            "result": true
+        },
+        "lastModifiedDirectory": {
+            "error": {
+                "name": "UnableToRetrieveMetadata",
+                "message": "Unable to retrieve the last_modified for file at location: m. Error executing \"HeadObject\" on \"{endpoint}/{bucket}/{prefix}/m\"; AWS HTTP error:\nNotFound (client): 404 Not Found"
+            }
+        },
+        "lastModifiedMissing": {
+            "error": {
+                "name": "UnableToRetrieveMetadata",
+                "message": "Unable to retrieve the last_modified for file at location: missing.txt. Error executing \"HeadObject\" on \"{endpoint}/{bucket}/{prefix}/missing.txt\"; AWS HTTP error:\nNotFound (client): 404 Not Found"
+            }
+        },
+        "mimeTypeDirectory": {
+            "error": {
+                "name": "UnableToRetrieveMetadata",
+                "message": "Unable to retrieve the mime_type for file at location: m. Error executing \"HeadObject\" on \"{endpoint}/{bucket}/{prefix}/m\"; AWS HTTP error:\nNotFound (client): 404 Not Found"
+            }
+        },
+        "mimeTypePlaceholder": {
+            "error": {
+                "name": "UnableToRetrieveMetadata",
+                "message": "Unable to retrieve the mime_type for file at location: placeholder. Error executing \"HeadObject\" on \"{endpoint}/{bucket}/{prefix}/placeholder\"; AWS HTTP error:\nNotFound (client): 404 Not Found"
+            }
+        },
+        "mimeTypeMissing": {
+            "error": {
+                "name": "UnableToRetrieveMetadata",
+                "message": "Unable to retrieve the mime_type for file at location: missing.txt. Error executing \"HeadObject\" on \"{endpoint}/{bucket}/{prefix}/missing.txt\"; AWS HTTP error:\nNotFound (client): 404 Not Found"
+            }
+        },
+        "deleteFile": {
+            "result": false
+        },
+        "deleteMissing": {
+            "result": true
+        },
+        "deleteDirectoryAsFile": {
+            "result": [
+                true,
+                true
+            ]
+        },
+        "deleteDirectoryMissing": {
+            "result": true
+        },
+        "deleteDirectoryOnFile": {
+            "result": true
+        },
+        "deleteDirectoryNested": {
+            "result": [
+                false,
+                false,
+                true
+            ]
+        },
+        "deleteDirectoryPlaceholder": {
+            "result": [
+                false,
+                false
+            ]
+        },
+        "deleteDirectoryNestedPlaceholders": {
+            "result": [
+                true,
+                true,
+                true,
+                false
+            ]
+        },
+        "deleteDirectoryNestedPlaceholdersKeys": {
+            "result": [
+                "dir/file.txt",
+                "q/e/f/",
+                "q/g/"
+            ]
+        },
+        "deleteDirectoryTrailingSlash": {
+            "result": [
+                false,
+                false
+            ]
+        },
+        "deleteDirectoryLeadingSlash": {
+            "error": {
+                "name": "S3Exception",
+                "message": "Error executing \"DeleteObject\" on \"{endpoint}/{bucket}/{prefix}//u/\"; AWS HTTP error:\nInvalidArgument (client): Invalid object key"
+            }
+        },
+        "deleteDirectoryLeadingSlashKeys": {
+            "result": [
+                "dir/file.txt",
+                "q/e/f/",
+                "q/g/",
+                "u/"
+            ]
+        },
+        "deleteDirectoryRoot": {
+            "error": {
+                "name": "S3Exception",
+                "message": "Error executing \"DeleteObject\" on \"{endpoint}/{bucket}/{prefix}//\"; AWS HTTP error:\nInvalidArgument (client): Invalid object key"
+            }
+        },
+        "deleteDirectoryRootKeys": {
+            "result": [
+                "q/e/f/",
+                "q/g/",
+                "u/"
+            ]
+        },
+        "createDirectory": {
+            "result": [
+                true,
+                false
+            ]
+        },
+        "createDirectoryNested": {
+            "result": [
+                true,
+                true,
+                true
+            ]
+        },
+        "createDirectoryExisting": {
+            "result": true
+        },
+        "createDirectoryTrailingSlash": {
+            "result": true
+        },
+        "createDirectoryOverFile": {
+            "result": [
+                true,
+                true
+            ]
+        },
+        "createDirectoryInvalidVisibility": {
+            "result": true
+        },
+        "createDirectoryKeys": {
+            "result": [
+                "f.txt",
+                "f.txt/",
+                "invalid/",
+                "n1/n2/n3/",
+                "one/",
+                "slash/"
+            ]
+        },
+        "createDirectoryListShallow": {
+            "result": [
+                {
+                    "type": "dir",
+                    "path": "f.txt",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "file",
+                    "path": "f.txt",
+                    "visibility": null,
+                    "fileSize": 1,
+                    "lastModifiedIsInt": true
+                },
+                {
+                    "type": "dir",
+                    "path": "invalid",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "dir",
+                    "path": "n1",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "dir",
+                    "path": "one",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "dir",
+                    "path": "slash",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                }
+            ]
+        },
+        "createDirectoryListDeep": {
+            "result": [
+                {
+                    "type": "file",
+                    "path": "f.txt",
+                    "visibility": null,
+                    "fileSize": 1,
+                    "lastModifiedIsInt": true
+                },
+                {
+                    "type": "dir",
+                    "path": "f.txt",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "dir",
+                    "path": "invalid",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "dir",
+                    "path": "n1/n2/n3",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "dir",
+                    "path": "one",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "dir",
+                    "path": "slash",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                }
+            ]
+        },
+        "visibilityFile": {
+            "result": "private"
+        },
+        "visibilityDirectory": {
+            "error": {
+                "name": "UnableToRetrieveMetadata",
+                "message": "Unable to retrieve the visibility for file at location: v. Error executing \"GetObjectAcl\" on \"{endpoint}/{bucket}/{prefix}/v?acl\"; AWS HTTP error:\nNoSuchKey (client): The specified key does not exist."
+            }
+        },
+        "visibilityMissing": {
+            "error": {
+                "name": "UnableToRetrieveMetadata",
+                "message": "Unable to retrieve the visibility for file at location: missing.txt. Error executing \"GetObjectAcl\" on \"{endpoint}/{bucket}/{prefix}/missing.txt?acl\"; AWS HTTP error:\nNoSuchKey (client): The specified key does not exist."
+            }
+        },
+        "writePublic": {
+            "result": "private"
+        },
+        "writePrivate": {
+            "result": "private"
+        },
+        "writeInvalidVisibility": {
+            "result": "private"
+        },
+        "writeStreamPublic": {
+            "result": "private"
+        },
+        "setVisibilityPublic": {
+            "result": "private"
+        },
+        "setVisibilityPrivate": {
+            "result": "private"
+        },
+        "setVisibilityInvalid": {
+            "result": "private"
+        },
+        "setVisibilityMissing": {
+            "error": {
+                "name": "UnableToSetVisibility",
+                "message": "Unable to set visibility for file missing.txt. Error executing \"PutObjectAcl\" on \"{endpoint}/{bucket}/{prefix}/missing.txt?acl\"; AWS HTTP error:\nNoSuchKey (client): The specified key does not exist."
+            }
+        },
+        "setVisibilityDirectory": {
+            "error": {
+                "name": "UnableToSetVisibility",
+                "message": "Unable to set visibility for file v. Error executing \"PutObjectAcl\" on \"{endpoint}/{bucket}/{prefix}/v?acl\"; AWS HTTP error:\nNoSuchKey (client): The specified key does not exist."
+            }
+        },
+        "moveFile": {
+            "result": [
+                false,
+                "moved"
+            ]
+        },
+        "moveMissing": {
+            "error": {
+                "name": "UnableToMoveFile",
+                "message": "Unable to copy file from missing.txt to dst.txt"
+            }
+        },
+        "moveOverExisting": {
+            "result": [
+                false,
+                "A"
+            ]
+        },
+        "moveIntoNewDirectory": {
+            "result": [
+                "M",
+                true,
+                true
+            ]
+        },
+        "moveDirectory": {
+            "error": {
+                "name": "UnableToMoveFile",
+                "message": "Unable to copy file from md to md2"
+            }
+        },
+        "moveSamePath": {
+            "result": "S"
+        },
+        "moveSamePathMissing": {
+            "result": false
+        },
+        "moveWithVisibility": {
+            "result": "private"
+        },
+        "copyFile": {
+            "result": [
+                "source",
+                "source"
+            ]
+        },
+        "copyMissing": {
+            "error": {
+                "name": "UnableToCopyFile",
+                "message": "Unable to copy file from missing.txt to dst.txt"
+            }
+        },
+        "copyMissingWithoutRetain": {
+            "error": {
+                "name": "UnableToCopyFile",
+                "message": "Unable to copy file from missing.txt to dst.txt"
+            }
+        },
+        "copyDirectory": {
+            "error": {
+                "name": "UnableToCopyFile",
+                "message": "Unable to copy file from md to md3"
+            }
+        },
+        "copySamePath": {
+            "result": "S"
+        },
+        "copySamePathMissing": {
+            "result": false
+        },
+        "copyOverExisting": {
+            "result": "one"
+        },
+        "copyIntoNewDirectory": {
+            "result": [
+                "source",
+                true,
+                true
+            ]
+        },
+        "copyWithVisibility": {
+            "result": "private"
+        },
+        "copyKeepsMimeType": {
+            "result": [
+                "application/json",
+                "application/json"
+            ]
+        },
+        "listEmptyRoot": {
+            "result": []
+        },
+        "listShallow": {
+            "result": [
+                {
+                    "type": "file",
+                    "path": "file1.txt",
+                    "visibility": null,
+                    "fileSize": 8,
+                    "lastModifiedIsInt": true
+                },
+                {
+                    "type": "file",
+                    "path": "file2.txt",
+                    "visibility": null,
+                    "fileSize": 9,
+                    "lastModifiedIsInt": true
+                },
+                {
+                    "type": "dir",
+                    "path": "implicit",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "dir",
+                    "path": "pubdir",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "dir",
+                    "path": "subdir",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                }
+            ]
+        },
+        "listDeep": {
+            "result": [
+                {
+                    "type": "file",
+                    "path": "file1.txt",
+                    "visibility": null,
+                    "fileSize": 8,
+                    "lastModifiedIsInt": true
+                },
+                {
+                    "type": "file",
+                    "path": "file2.txt",
+                    "visibility": null,
+                    "fileSize": 9,
+                    "lastModifiedIsInt": true
+                },
+                {
+                    "type": "file",
+                    "path": "implicit/file5.txt",
+                    "visibility": null,
+                    "fileSize": 8,
+                    "lastModifiedIsInt": true
+                },
+                {
+                    "type": "dir",
+                    "path": "pubdir",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "dir",
+                    "path": "subdir",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "file",
+                    "path": "subdir/deep/file4.txt",
+                    "visibility": null,
+                    "fileSize": 8,
+                    "lastModifiedIsInt": true
+                },
+                {
+                    "type": "file",
+                    "path": "subdir/file3.txt",
+                    "visibility": null,
+                    "fileSize": 8,
+                    "lastModifiedIsInt": true
+                }
+            ]
+        },
+        "listSubdirectory": {
+            "result": [
+                {
+                    "type": "dir",
+                    "path": "subdir/deep",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "file",
+                    "path": "subdir/file3.txt",
+                    "visibility": null,
+                    "fileSize": 8,
+                    "lastModifiedIsInt": true
+                }
+            ]
+        },
+        "listSubdirectoryDeep": {
+            "result": [
+                {
+                    "type": "file",
+                    "path": "subdir/deep/file4.txt",
+                    "visibility": null,
+                    "fileSize": 8,
+                    "lastModifiedIsInt": true
+                },
+                {
+                    "type": "file",
+                    "path": "subdir/file3.txt",
+                    "visibility": null,
+                    "fileSize": 8,
+                    "lastModifiedIsInt": true
+                }
+            ]
+        },
+        "listPlaceholder": {
+            "result": []
+        },
+        "listImplicit": {
+            "result": [
+                {
+                    "type": "file",
+                    "path": "implicit/file5.txt",
+                    "visibility": null,
+                    "fileSize": 8,
+                    "lastModifiedIsInt": true
+                }
+            ]
+        },
+        "listMissing": {
+            "result": []
+        },
+        "listFile": {
+            "result": []
+        },
+        "listTrailingSlash": {
+            "result": [
+                {
+                    "type": "dir",
+                    "path": "subdir/deep",
+                    "visibility": null,
+                    "fileSize": null,
+                    "lastModifiedIsInt": false
+                },
+                {
+                    "type": "file",
+                    "path": "subdir/file3.txt",
+                    "visibility": null,
+                    "fileSize": 8,
+                    "lastModifiedIsInt": true
+                }
+            ]
+        },
+        "listNamePrefix": {
+            "result": []
+        }
+    },
+    "mimeTypes": [
+        {
+            "file": "text.txt",
+            "contents": "706c61696e2074657874",
+            "write": {
+                "result": "text/plain"
+            },
+            "writeStream": {
+                "result": "text/plain"
+            }
+        },
+        {
+            "file": "UPPER.TXT",
+            "contents": "706c61696e2074657874",
+            "write": {
+                "result": "text/plain"
+            },
+            "writeStream": {
+                "result": "text/plain"
+            }
+        },
+        {
+            "file": "noext",
+            "contents": "706c61696e2074657874",
+            "write": {
+                "result": "application/octet-stream"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "text.unknownext",
+            "contents": "706c61696e2074657874",
+            "write": {
+                "result": "application/octet-stream"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "empty.txt",
+            "contents": "",
+            "write": {
+                "result": "text/plain"
+            },
+            "writeStream": {
+                "result": "text/plain"
+            }
+        },
+        {
+            "file": "empty",
+            "contents": "",
+            "write": {
+                "result": "application/octet-stream"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "empty.png",
+            "contents": "",
+            "write": {
+                "result": "image/png"
+            },
+            "writeStream": {
+                "result": "image/png"
+            }
+        },
+        {
+            "file": "data.bin",
+            "contents": "00010203fffe",
+            "write": {
+                "result": "application/octet-stream"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "data",
+            "contents": "00010203fffe",
+            "write": {
+                "result": "application/octet-stream"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "doc.json",
+            "contents": "7b2261223a317d",
+            "write": {
+                "result": "application/json"
+            },
+            "writeStream": {
+                "result": "application/json"
+            }
+        },
+        {
+            "file": "doc",
+            "contents": "7b2261223a317d",
+            "write": {
+                "result": "application/json"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "page.html",
+            "contents": "3c21444f43545950452068746d6c3e3c68746d6c3e3c626f64793e3c703e783c2f703e3c2f626f64793e3c2f68746d6c3e",
+            "write": {
+                "result": "text/html"
+            },
+            "writeStream": {
+                "result": "text/html"
+            }
+        },
+        {
+            "file": "page",
+            "contents": "3c21444f43545950452068746d6c3e3c68746d6c3e3c626f64793e3c703e783c2f703e3c2f626f64793e3c2f68746d6c3e",
+            "write": {
+                "result": "text/html"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "page.txt",
+            "contents": "3c21444f43545950452068746d6c3e3c68746d6c3e3c626f64793e3c703e783c2f703e3c2f626f64793e3c2f68746d6c3e",
+            "write": {
+                "result": "text/html"
+            },
+            "writeStream": {
+                "result": "text/plain"
+            }
+        },
+        {
+            "file": "script.php",
+            "contents": "3c3f7068700a6563686f202778273b0a",
+            "write": {
+                "result": "text/x-php"
+            },
+            "writeStream": {
+                "result": "application/x-httpd-php"
+            }
+        },
+        {
+            "file": "script.txt",
+            "contents": "3c3f7068700a6563686f202778273b0a",
+            "write": {
+                "result": "text/x-php"
+            },
+            "writeStream": {
+                "result": "text/plain"
+            }
+        },
+        {
+            "file": "run.sh",
+            "contents": "23212f62696e2f73680a6563686f20780a",
+            "write": {
+                "result": "text/x-shellscript"
+            },
+            "writeStream": {
+                "result": "application/x-sh"
+            }
+        },
+        {
+            "file": "run",
+            "contents": "23212f62696e2f73680a6563686f20780a",
+            "write": {
+                "result": "text/x-shellscript"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "data.xml",
+            "contents": "3c3f786d6c2076657273696f6e3d22312e30223f3e3c726f6f742f3e",
+            "write": {
+                "result": "text/xml"
+            },
+            "writeStream": {
+                "result": "application/xml"
+            }
+        },
+        {
+            "file": "data.txt",
+            "contents": "3c3f786d6c2076657273696f6e3d22312e30223f3e3c726f6f742f3e",
+            "write": {
+                "result": "text/xml"
+            },
+            "writeStream": {
+                "result": "text/plain"
+            }
+        },
+        {
+            "file": "style.css",
+            "contents": "626f6479207b20636f6c6f723a207265643b207d",
+            "write": {
+                "result": "text/css"
+            },
+            "writeStream": {
+                "result": "text/css"
+            }
+        },
+        {
+            "file": "code.js",
+            "contents": "636f6e73742061203d20313b",
+            "write": {
+                "result": "application/javascript"
+            },
+            "writeStream": {
+                "result": "application/javascript"
+            }
+        },
+        {
+            "file": "notes.md",
+            "contents": "23205469746c650a0a746578740a",
+            "write": {
+                "result": "text/markdown"
+            },
+            "writeStream": {
+                "result": "text/markdown"
+            }
+        },
+        {
+            "file": "table.csv",
+            "contents": "612c620a312c320a",
+            "write": {
+                "result": "text/csv"
+            },
+            "writeStream": {
+                "result": "text/csv"
+            }
+        },
+        {
+            "file": "vector.svg",
+            "contents": "3c73766720786d6c6e733d22687474703a2f2f7777772e77332e6f72672f323030302f737667222077696474683d223122206865696768743d2231223e3c2f7376673e",
+            "write": {
+                "result": "image/svg+xml"
+            },
+            "writeStream": {
+                "result": "image/svg+xml"
+            }
+        },
+        {
+            "file": "vector",
+            "contents": "3c73766720786d6c6e733d22687474703a2f2f7777772e77332e6f72672f323030302f737667222077696474683d223122206865696768743d2231223e3c2f7376673e",
+            "write": {
+                "result": "image/svg+xml"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "prolog.svg",
+            "contents": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e0a3c73766720786d6c6e733d22687474703a2f2f7777772e77332e6f72672f323030302f737667222077696474683d223122206865696768743d2231223e3c2f7376673e",
+            "write": {
+                "result": "image/svg+xml"
+            },
+            "writeStream": {
+                "result": "image/svg+xml"
+            }
+        },
+        {
+            "file": "prolog",
+            "contents": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e0a3c73766720786d6c6e733d22687474703a2f2f7777772e77332e6f72672f323030302f737667222077696474683d223122206865696768743d2231223e3c2f7376673e",
+            "write": {
+                "result": "image/svg+xml"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "image.jpg",
+            "contents": "ffd8ffe000104a46494600010101006000600000fffe003e43524541544f523a2067642d6a7065672076312e3020287573696e6720494a47204a50454720763830292c2064656661756c74207175616c6974790affdb004300080606070605080707070909080a0c140d0c0b0b0c1912130f141d1a1f1e1d1a1c1c20242e2720222c231c1c2837292c30313434341f27393d38323c2e333432ffdb0043010909090c0b0c180d0d1832211c213232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232ffc00011080002000203012200021101031101ffc4001f0000010501010101010100000000000000000102030405060708090a0bffc400b5100002010303020403050504040000017d01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9faffc4001f0100030101010101010101010000000000000102030405060708090a0bffc400b51100020102040403040705040400010277000102031104052131061241510761711322328108144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a35363738393a434445464748494a535455565758595a636465666768696a737475767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5e6e7e8e9eaf2f3f4f5f6f7f8f9faffda000c03010002110311003f00f9fe8a28a00fffd9",
+            "write": {
+                "result": "image/jpeg"
+            },
+            "writeStream": {
+                "result": "image/jpeg"
+            }
+        },
+        {
+            "file": "image",
+            "contents": "ffd8ffe000104a46494600010101006000600000fffe003e43524541544f523a2067642d6a7065672076312e3020287573696e6720494a47204a50454720763830292c2064656661756c74207175616c6974790affdb004300080606070605080707070909080a0c140d0c0b0b0c1912130f141d1a1f1e1d1a1c1c20242e2720222c231c1c2837292c30313434341f27393d38323c2e333432ffdb0043010909090c0b0c180d0d1832211c213232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232ffc00011080002000203012200021101031101ffc4001f0000010501010101010100000000000000000102030405060708090a0bffc400b5100002010303020403050504040000017d01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9faffc4001f0100030101010101010101010000000000000102030405060708090a0bffc400b51100020102040403040705040400010277000102031104052131061241510761711322328108144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a35363738393a434445464748494a535455565758595a636465666768696a737475767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5e6e7e8e9eaf2f3f4f5f6f7f8f9faffda000c03010002110311003f00f9fe8a28a00fffd9",
+            "write": {
+                "result": "image/jpeg"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "image.txt",
+            "contents": "ffd8ffe000104a46494600010101006000600000fffe003e43524541544f523a2067642d6a7065672076312e3020287573696e6720494a47204a50454720763830292c2064656661756c74207175616c6974790affdb004300080606070605080707070909080a0c140d0c0b0b0c1912130f141d1a1f1e1d1a1c1c20242e2720222c231c1c2837292c30313434341f27393d38323c2e333432ffdb0043010909090c0b0c180d0d1832211c213232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232ffc00011080002000203012200021101031101ffc4001f0000010501010101010100000000000000000102030405060708090a0bffc400b5100002010303020403050504040000017d01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9faffc4001f0100030101010101010101010000000000000102030405060708090a0bffc400b51100020102040403040705040400010277000102031104052131061241510761711322328108144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a35363738393a434445464748494a535455565758595a636465666768696a737475767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5e6e7e8e9eaf2f3f4f5f6f7f8f9faffda000c03010002110311003f00f9fe8a28a00fffd9",
+            "write": {
+                "result": "image/jpeg"
+            },
+            "writeStream": {
+                "result": "text/plain"
+            }
+        },
+        {
+            "file": "pixel.png",
+            "contents": "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da636460f85f0f0002870180eb47ba920000000049454e44ae426082",
+            "write": {
+                "result": "image/png"
+            },
+            "writeStream": {
+                "result": "image/png"
+            }
+        },
+        {
+            "file": "pixel",
+            "contents": "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da636460f85f0f0002870180eb47ba920000000049454e44ae426082",
+            "write": {
+                "result": "image/png"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "pixel.jpg",
+            "contents": "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da636460f85f0f0002870180eb47ba920000000049454e44ae426082",
+            "write": {
+                "result": "image/png"
+            },
+            "writeStream": {
+                "result": "image/jpeg"
+            }
+        },
+        {
+            "file": "pixel.gif",
+            "contents": "47494638396101000100800000000000ffffff21f90401000000002c000000000100010000020144003b",
+            "write": {
+                "result": "image/gif"
+            },
+            "writeStream": {
+                "result": "image/gif"
+            }
+        },
+        {
+            "file": "pixel-gif",
+            "contents": "47494638396101000100800000000000ffffff21f90401000000002c000000000100010000020144003b",
+            "write": {
+                "result": "image/gif"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "doc.pdf",
+            "contents": "255044462d312e340a25e2e3cfd30a",
+            "write": {
+                "result": "application/pdf"
+            },
+            "writeStream": {
+                "result": "application/pdf"
+            }
+        },
+        {
+            "file": "pdf",
+            "contents": "255044462d312e340a25e2e3cfd30a",
+            "write": {
+                "result": "application/pdf"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "archive.zip",
+            "contents": "504b0304140000000000",
+            "write": {
+                "result": "application/zip"
+            },
+            "writeStream": {
+                "result": "application/zip"
+            }
+        },
+        {
+            "file": "archive",
+            "contents": "504b0304140000000000",
+            "write": {
+                "result": "application/octet-stream"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "archive.tar.gz",
+            "contents": "1f8b0800000000000003",
+            "write": {
+                "result": "application/gzip"
+            },
+            "writeStream": {
+                "result": "application/gzip"
+            }
+        },
+        {
+            "file": "archive-gz",
+            "contents": "1f8b0800000000000003",
+            "write": {
+                "result": "application/gzip"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "dir.with.dots/noext",
+            "contents": "706c61696e2074657874",
+            "write": {
+                "result": "application/octet-stream"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": ".hidden",
+            "contents": "706c61696e2074657874",
+            "write": {
+                "result": "application/octet-stream"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        },
+        {
+            "file": "file.",
+            "contents": "706c61696e2074657874",
+            "write": {
+                "result": "application/octet-stream"
+            },
+            "writeStream": {
+                "result": "application/octet-stream"
+            }
+        }
+    ]
+}

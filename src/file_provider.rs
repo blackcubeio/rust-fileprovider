@@ -10,12 +10,17 @@ use tokio::io::AsyncRead;
 use crate::error::FileProviderError;
 use crate::filesystem::{FileConfig, FileStream, Filesystem, FilesystemFuture, ListEntry, Visibility};
 use crate::local_filesystem::LocalFilesystem;
+#[cfg(feature = "s3")]
+use crate::s3_filesystem::{S3Filesystem, S3FilesystemOptions};
 
 /// A filesystem to build — the `match ($fsConfig['type'])` of the constructor of the PHP.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FilesystemConfig {
     /// A folder of the local disk; `path` is absolute.
     Local { path: String },
+    /// A bucket of an S3 or of an S3-compatible store, under a prefix.
+    #[cfg(feature = "s3")]
+    S3(S3FilesystemOptions),
 }
 
 /// What the application tells the provider — the arguments of the constructor of the PHP: the filesystems to build
@@ -66,6 +71,8 @@ impl FileProvider {
         for (alias, config) in options.filesystems {
             let filesystem: Arc<dyn Filesystem> = match config {
                 FilesystemConfig::Local { path } => Arc::new(LocalFilesystem::new(&path)?),
+                #[cfg(feature = "s3")]
+                FilesystemConfig::S3(options) => Arc::new(S3Filesystem::new(options)?),
             };
 
             provider.add_filesystem(&alias, filesystem);
