@@ -1,0 +1,203 @@
+//! The errors of the file provider — the exceptions of `blackcube/fileprovider` and the ones of League Flysystem it
+//! lets through, each under the name and with the message the PHP gives it. Where the PHP ends a message with the
+//! warning of the function that failed (`file_get_contents(...): Failed to open stream: ...`), the message ends here
+//! with what the system answered.
+
+use std::fmt;
+
+/// Why the file provider refuses.
+#[derive(Debug, Clone, PartialEq)]
+pub enum FileProviderError {
+    /// No filesystem is registered under the alias — `UnknownFilesystemException`.
+    UnknownFilesystem(String),
+    /// No filesystem is registered at all — the `RuntimeException` of `FileProvider::findPathFilesystem()`.
+    Runtime(String),
+    /// A path holds a character that is not to be in a path — `CorruptedPathDetected`.
+    CorruptedPathDetected(String),
+    /// A path climbs above the root of its filesystem — `PathTraversalDetected`.
+    PathTraversalDetected(String),
+    /// A visibility is neither `public` nor `private` — `InvalidVisibilityProvided`.
+    InvalidVisibilityProvided(String),
+    /// `UnableToReadFile`.
+    UnableToReadFile(String),
+    /// `UnableToWriteFile`.
+    UnableToWriteFile(String),
+    /// `UnableToDeleteFile`.
+    UnableToDeleteFile(String),
+    /// `UnableToDeleteDirectory`.
+    UnableToDeleteDirectory(String),
+    /// `UnableToCreateDirectory`.
+    UnableToCreateDirectory(String),
+    /// `UnableToMoveFile`.
+    UnableToMoveFile(String),
+    /// `UnableToCopyFile`.
+    UnableToCopyFile(String),
+    /// The MIME type, the size, the date or the visibility of a file cannot be told — `UnableToRetrieveMetadata`.
+    UnableToRetrieveMetadata(String),
+    /// `UnableToSetVisibility`.
+    UnableToSetVisibility(String),
+    /// `UnableToListContents`: a symbolic link met by a listing is one of its reasons, where the PHP chains a
+    /// `SymbolicLinkEncountered`.
+    UnableToListContents(String),
+}
+
+impl FileProviderError {
+    /// No filesystem under this alias.
+    pub fn unknown_filesystem(alias: &str) -> FileProviderError {
+        FileProviderError::UnknownFilesystem(format!("Unknown filesystem alias: {alias}"))
+    }
+
+    /// No filesystem at all. The PHP goes on with where its configuration is set (`params.php`): left out, as
+    /// `@blackcube/fileprovider` leaves it out.
+    pub fn no_filesystems() -> FileProviderError {
+        FileProviderError::Runtime("No filesystems configured.".to_string())
+    }
+
+    /// A character that is not to be in a path.
+    pub fn corrupted_path(path: &str) -> FileProviderError {
+        FileProviderError::CorruptedPathDetected(format!("Corrupted path detected: {path}"))
+    }
+
+    /// A path that climbs above its root.
+    pub fn path_traversal(path: &str) -> FileProviderError {
+        FileProviderError::PathTraversalDetected(format!("Path traversal detected: {path}"))
+    }
+
+    /// A visibility that is neither `public` nor `private`: the message names the constants of the PHP.
+    pub fn invalid_visibility(provided: &str) -> FileProviderError {
+        FileProviderError::InvalidVisibilityProvided(format!(
+            "Invalid visibility provided. Expected either League\\Flysystem\\Visibility::PUBLIC or \
+             League\\Flysystem\\Visibility::PRIVATE, received '{provided}'"
+        ))
+    }
+
+    pub fn unable_to_read_file(location: &str, reason: &str) -> FileProviderError {
+        let message = format!("Unable to read file from location: {location}. {reason}");
+
+        FileProviderError::UnableToReadFile(message.trim_end().to_string())
+    }
+
+    pub fn unable_to_write_file(location: &str, reason: &str) -> FileProviderError {
+        let message = format!("Unable to write file at location: {location}. {reason}");
+
+        FileProviderError::UnableToWriteFile(message.trim_end().to_string())
+    }
+
+    pub fn unable_to_delete_file(location: &str, reason: &str) -> FileProviderError {
+        let message = format!("Unable to delete file located at: {location}. {reason}");
+
+        FileProviderError::UnableToDeleteFile(message.trim_end().to_string())
+    }
+
+    pub fn unable_to_delete_directory(location: &str, reason: &str) -> FileProviderError {
+        let message = format!("Unable to delete directory located at: {location}. {reason}");
+
+        FileProviderError::UnableToDeleteDirectory(message.trim_end().to_string())
+    }
+
+    pub fn unable_to_create_directory(dirname: &str, reason: &str) -> FileProviderError {
+        let message = format!("Unable to create a directory at {dirname}. {reason}");
+
+        FileProviderError::UnableToCreateDirectory(message.trim_end().to_string())
+    }
+
+    pub fn unable_to_move_file(source: &str, destination: &str, reason: &str) -> FileProviderError {
+        FileProviderError::UnableToMoveFile(format!(
+            "Unable to move file from {source} to {destination}, because {reason}"
+        ))
+    }
+
+    pub fn unable_to_copy_file(source: &str, destination: &str, reason: &str) -> FileProviderError {
+        FileProviderError::UnableToCopyFile(format!(
+            "Unable to copy file from {source} to {destination}, because {reason}"
+        ))
+    }
+
+    pub fn unable_to_retrieve_mime_type(location: &str, reason: &str) -> FileProviderError {
+        FileProviderError::unable_to_retrieve_metadata(location, "mime_type", reason)
+    }
+
+    pub fn unable_to_retrieve_file_size(location: &str, reason: &str) -> FileProviderError {
+        FileProviderError::unable_to_retrieve_metadata(location, "file_size", reason)
+    }
+
+    pub fn unable_to_retrieve_last_modified(location: &str, reason: &str) -> FileProviderError {
+        FileProviderError::unable_to_retrieve_metadata(location, "last_modified", reason)
+    }
+
+    pub fn unable_to_retrieve_visibility(location: &str, reason: &str) -> FileProviderError {
+        FileProviderError::unable_to_retrieve_metadata(location, "visibility", reason)
+    }
+
+    /// A metadata that cannot be told: without a reason, the message ends with the space the PHP leaves there.
+    pub fn unable_to_retrieve_metadata(location: &str, metadata_type: &str, reason: &str) -> FileProviderError {
+        FileProviderError::UnableToRetrieveMetadata(format!(
+            "Unable to retrieve the {metadata_type} for file at location: {location}. {reason}"
+        ))
+    }
+
+    pub fn unable_to_set_visibility(filename: &str, reason: &str) -> FileProviderError {
+        let message = format!("Unable to set visibility for file {filename}. {reason}");
+
+        FileProviderError::UnableToSetVisibility(message.trim_end().to_string())
+    }
+
+    /// A listing that failed: the location as it was asked, the reason on its own paragraph.
+    pub fn unable_to_list_contents(location: &str, deep: bool, reason: &str) -> FileProviderError {
+        let listing = if deep == true { "deep" } else { "shallow" };
+
+        FileProviderError::UnableToListContents(format!(
+            "Unable to list contents for '{location}', {listing} listing\n\nReason: {reason}"
+        ))
+    }
+
+    /// The name of the error in the PHP, without its namespace.
+    pub fn name(&self) -> &'static str {
+        match self {
+            FileProviderError::UnknownFilesystem(_) => "UnknownFilesystemException",
+            FileProviderError::Runtime(_) => "RuntimeException",
+            FileProviderError::CorruptedPathDetected(_) => "CorruptedPathDetected",
+            FileProviderError::PathTraversalDetected(_) => "PathTraversalDetected",
+            FileProviderError::InvalidVisibilityProvided(_) => "InvalidVisibilityProvided",
+            FileProviderError::UnableToReadFile(_) => "UnableToReadFile",
+            FileProviderError::UnableToWriteFile(_) => "UnableToWriteFile",
+            FileProviderError::UnableToDeleteFile(_) => "UnableToDeleteFile",
+            FileProviderError::UnableToDeleteDirectory(_) => "UnableToDeleteDirectory",
+            FileProviderError::UnableToCreateDirectory(_) => "UnableToCreateDirectory",
+            FileProviderError::UnableToMoveFile(_) => "UnableToMoveFile",
+            FileProviderError::UnableToCopyFile(_) => "UnableToCopyFile",
+            FileProviderError::UnableToRetrieveMetadata(_) => "UnableToRetrieveMetadata",
+            FileProviderError::UnableToSetVisibility(_) => "UnableToSetVisibility",
+            FileProviderError::UnableToListContents(_) => "UnableToListContents",
+        }
+    }
+
+    /// The message of the error.
+    pub fn message(&self) -> &str {
+        match self {
+            FileProviderError::UnknownFilesystem(message)
+            | FileProviderError::Runtime(message)
+            | FileProviderError::CorruptedPathDetected(message)
+            | FileProviderError::PathTraversalDetected(message)
+            | FileProviderError::InvalidVisibilityProvided(message)
+            | FileProviderError::UnableToReadFile(message)
+            | FileProviderError::UnableToWriteFile(message)
+            | FileProviderError::UnableToDeleteFile(message)
+            | FileProviderError::UnableToDeleteDirectory(message)
+            | FileProviderError::UnableToCreateDirectory(message)
+            | FileProviderError::UnableToMoveFile(message)
+            | FileProviderError::UnableToCopyFile(message)
+            | FileProviderError::UnableToRetrieveMetadata(message)
+            | FileProviderError::UnableToSetVisibility(message)
+            | FileProviderError::UnableToListContents(message) => message,
+        }
+    }
+}
+
+impl fmt::Display for FileProviderError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "{}", self.message())
+    }
+}
+
+impl std::error::Error for FileProviderError {}
