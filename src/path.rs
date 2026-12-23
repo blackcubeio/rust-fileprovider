@@ -78,6 +78,18 @@ impl PathPrefixer {
         format!("{}{}", self.prefix, path.trim_start_matches(['\\', '/']))
     }
 
+    /// The path of a directory under the root: it ends with a slash, unless it is empty.
+    #[cfg(feature = "s3")]
+    pub(crate) fn prefix_directory_path(&self, path: &str) -> String {
+        let mut prefixed = self.prefix_path(path.trim_end_matches(['\\', '/']));
+
+        if prefixed.is_empty() == false && prefixed.ends_with('/') == false {
+            prefixed.push('/');
+        }
+
+        prefixed
+    }
+
     pub(crate) fn strip_prefix(&self, path: &str) -> String {
         path.get(self.prefix.len()..).unwrap_or_default().to_string()
     }

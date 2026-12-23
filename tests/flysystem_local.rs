@@ -144,7 +144,7 @@ async fn read_stream() -> Result<(), FileProviderError> {
 async fn write_stream() -> Result<(), FileProviderError> {
     let files = support::test_files();
     let fs = files.create_filesystem(None);
-    let temp_file = files.path(Some("outside.tmp"));
+    let temp_file = support::temp_file();
 
     tokio::fs::write(&temp_file, b"stream write content")
         .await

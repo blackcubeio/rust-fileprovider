@@ -413,47 +413,50 @@ async fn visibility_with_alias() -> Result<(), FileProviderError> {
 
 #[tokio::test]
 async fn set_visibility_with_alias() -> Result<(), FileProviderError> {
-    let files = support::test_files();
-    let provider = files.create_provider();
+    // The Cest skips the case off the local disk: "setVisibility is not supported on S3/MinIO".
+    if support::is_s3() == false {
+        let files = support::test_files();
+        let provider = files.create_provider();
 
-    provider
-        .write("@bltmp/set-visibility.txt", b"content", FileConfig::default())
-        .await?;
-    provider
-        .write("@blfs/set-visibility.txt", b"content", FileConfig::default())
-        .await?;
+        provider
+            .write("@bltmp/set-visibility.txt", b"content", FileConfig::default())
+            .await?;
+        provider
+            .write("@blfs/set-visibility.txt", b"content", FileConfig::default())
+            .await?;
 
-    provider
-        .set_visibility("@bltmp/set-visibility.txt", Visibility::Private)
-        .await?;
-    provider
-        .set_visibility("@blfs/set-visibility.txt", Visibility::Private)
-        .await?;
+        provider
+            .set_visibility("@bltmp/set-visibility.txt", Visibility::Private)
+            .await?;
+        provider
+            .set_visibility("@blfs/set-visibility.txt", Visibility::Private)
+            .await?;
 
-    assert_eq!(
-        provider.visibility("@bltmp/set-visibility.txt").await?,
-        Visibility::Private
-    );
-    assert_eq!(
-        provider.visibility("@blfs/set-visibility.txt").await?,
-        Visibility::Private
-    );
+        assert_eq!(
+            provider.visibility("@bltmp/set-visibility.txt").await?,
+            Visibility::Private
+        );
+        assert_eq!(
+            provider.visibility("@blfs/set-visibility.txt").await?,
+            Visibility::Private
+        );
 
-    provider
-        .set_visibility("@bltmp/set-visibility.txt", Visibility::Public)
-        .await?;
-    provider
-        .set_visibility("@blfs/set-visibility.txt", Visibility::Public)
-        .await?;
+        provider
+            .set_visibility("@bltmp/set-visibility.txt", Visibility::Public)
+            .await?;
+        provider
+            .set_visibility("@blfs/set-visibility.txt", Visibility::Public)
+            .await?;
 
-    assert_eq!(
-        provider.visibility("@bltmp/set-visibility.txt").await?,
-        Visibility::Public
-    );
-    assert_eq!(
-        provider.visibility("@blfs/set-visibility.txt").await?,
-        Visibility::Public
-    );
+        assert_eq!(
+            provider.visibility("@bltmp/set-visibility.txt").await?,
+            Visibility::Public
+        );
+        assert_eq!(
+            provider.visibility("@blfs/set-visibility.txt").await?,
+            Visibility::Public
+        );
+    }
 
     Ok(())
 }
