@@ -1,0 +1,33 @@
+[package]
+name = "blackcube-fileprovider"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Blackcube FileProvider: several filesystems under aliases, one API to read, write, move and copy from one to another. Port of blackcube/fileprovider."
+authors = ["Philippe Gaultier <philippe@blackcube.io>"]
+license = "BSD-3-Clause"
+homepage = "https://github.com/blackcubeio/rust-fileprovider"
+repository = "https://github.com/blackcubeio/rust-fileprovider"
+readme = "README.md"
+keywords = ["filesystem", "storage", "flysystem", "files", "tokio"]
+categories = ["filesystem", "asynchronous"]
+include = ["src/**", "tests/*.rs", "tests/support/**", "tests/data/**", "README.md", "CHANGELOG.md", "LICENSE.md"]
+
+[features]
+# Le système de fichiers S3 / compatible S3 (MinIO) — `league/flysystem-aws-s3-v3`, que le PHP range dans `suggest`.
+s3 = ["dep:aws-sdk-s3"]
+
+[dependencies]
+aws-sdk-s3 = { version = "1", optional = true }
+# Le type d'un fichier lu dans ses premiers octets, là où le PHP interroge libmagic.
+infer = "0.22"
+tokio = { version = "1", features = ["fs", "io-util", "rt"] }
+
+[dev-dependencies]
+dotenvy = "0.15"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints.clippy]
+# Signature Blackcube : comparaison explicite (`x == false`), jamais `!x`.
+bool_comparison = "allow"
