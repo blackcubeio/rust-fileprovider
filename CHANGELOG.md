@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- docs.rs builds the documentation with every feature: `S3Filesystem` and `S3FilesystemOptions` are documented there.
+
 ## [1.0.0] - 2026-12-23
 
 Initial release.
