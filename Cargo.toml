@@ -1,6 +1,6 @@
 [package]
 name = "blackcube-fileprovider"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.99"
 description = "Blackcube FileProvider: several filesystems under aliases, one API to read, write, move and copy from one to another. Port of blackcube/fileprovider."
