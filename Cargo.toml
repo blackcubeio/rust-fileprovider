@@ -13,6 +13,10 @@ keywords = ["filesystem", "storage", "flysystem", "files", "tokio"]
 categories = ["filesystem", "asynchronous"]
 include = ["src/**", "tests/*.rs", "tests/support/**", "tests/data/**", "README.md", "CHANGELOG.md", "LICENSE.md"]
 
+[package.metadata.docs.rs]
+# docs.rs ne construit que les features par défaut : sans cela le système de fichiers S3 n'y est pas documenté.
+all-features = true
+
 [features]
 # Le système de fichiers S3 / compatible S3 (MinIO) — `league/flysystem-aws-s3-v3`, que le PHP range dans `suggest`.
 s3 = ["dep:aws-sdk-s3"]
