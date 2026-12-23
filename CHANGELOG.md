@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-23
+
+Initial release.
+
 - Filesystem: the trait `Filesystem`, the eighteen operations a filesystem answers, asynchronous (tokio) — existence,
   reading and writing as bytes or as a stream, deleting, directories, move and copy, MIME type, size, date,
   visibility, listing; `FileConfig`, `Visibility`, `ListEntry`, `FileStream`.
