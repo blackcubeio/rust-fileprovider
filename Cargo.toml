@@ -1,9 +1,9 @@
 [package]
 name = "blackcube-fileprovider"
-version = "1.0.1"
+version = "1.1.0"
 edition = "2024"
 rust-version = "1.99"
-description = "Blackcube FileProvider: several filesystems under aliases, one API to read, write, move and copy from one to another. Port of blackcube/fileprovider."
+description = "Blackcube FileProvider: several filesystems under aliases, one API to read, write, move and copy from one to another, images rendered on the way, derived files cached. Port of blackcube/fileprovider."
 authors = ["Philippe Gaultier <philippe@blackcube.io>"]
 license = "BSD-3-Clause"
 homepage = "https://github.com/blackcubeio/rust-fileprovider"
@@ -18,18 +18,33 @@ include = ["src/**", "tests/*.rs", "tests/support/**", "tests/data/**", "README.
 all-features = true
 
 [features]
+default = ["image"]
+# Le moteur d'images par défaut, pur Rust : JPEG, PNG, GIF et WebP lus et écrits par le crate `image`, le rendu
+# calculé comme GD le calcule — `intervention/image`, que le PHP range dans `suggest`.
+image = ["dep:image"]
 # Le système de fichiers S3 / compatible S3 (MinIO) — `league/flysystem-aws-s3-v3`, que le PHP range dans `suggest`.
 s3 = ["dep:aws-sdk-s3"]
 
 [dependencies]
 aws-sdk-s3 = { version = "1", optional = true }
+# Un angle écrit comme le PHP l'écrit dans le nom d'un fichier dérivé (`CacheFile`).
+blackcube-php-compat = "1.1"
+image = { version = "0.25", optional = true, default-features = false, features = ["gif", "jpeg", "png", "webp"] }
 # Le type d'un fichier lu dans ses premiers octets, là où le PHP interroge libmagic.
 infer = "0.22"
+# `md5()` et `sha1()` du PHP : l'empreinte d'un watermark et celle du nom d'un fichier dérivé (`CacheFile`).
+md-5 = "0.11"
+sha1 = "0.11"
 tokio = { version = "1", features = ["fs", "io-util", "rt"] }
+# Les jetons d'un SVG, là où le PHP le lit avec libxml (`CacheFile::svg()`) : l'arbre et son écriture sont ici.
+xmlparser = "0.13"
 
 [dev-dependencies]
 dotenvy = "0.15"
-serde_json = "1"
+# Les tests relisent les images rendues, là où les Cests du PHP les relisent avec GD.
+image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+# `preserve_order` : les options d'un SVG mesuré se posent dans l'ordre où la mesure les écrit.
+serde_json = { version = "1", features = ["preserve_order"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints.clippy]

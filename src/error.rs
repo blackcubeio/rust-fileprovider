@@ -5,12 +5,15 @@
 
 use std::fmt;
 
-/// Why the file provider refuses.
+/// Why the file provider refuses. The list grows with what the provider learns to do: a `match` on it keeps an arm
+/// for the errors to come, and [`FileProviderError::name`] tells any of them.
 #[derive(Debug, Clone, PartialEq)]
+#[non_exhaustive]
 pub enum FileProviderError {
     /// No filesystem is registered under the alias — `UnknownFilesystemException`.
     UnknownFilesystem(String),
-    /// No filesystem is registered at all — the `RuntimeException` of `FileProvider::findPathFilesystem()`.
+    /// No filesystem is registered at all — the `RuntimeException` of `FileProvider::findPathFilesystem()` —, or a
+    /// `CacheFile` is told no folder or no URL — the one of `CacheFile::cacheFile()`.
     Runtime(String),
     /// A path holds a character that is not to be in a path — `CorruptedPathDetected`.
     CorruptedPathDetected(String),
@@ -48,6 +51,27 @@ pub enum FileProviderError {
     /// What an S3 refused and that no error of Flysystem wraps — the `S3Exception` the PHP lets through when the
     /// placeholder of a directory cannot be deleted.
     S3(String),
+    /// An image driver that is not known, or not available — the `InvalidArgumentException` of
+    /// `ImageManagerFactory`.
+    InvalidArgument(String),
+    /// An image, a watermark or a colour that cannot be read — the `DecoderException` of Intervention Image.
+    Decoder(String),
+    /// A width or a height below 1 — the `GeometryException` of Intervention Image.
+    Geometry(String),
+    /// A size of zero the PHP divides by — `DivisionByZeroError`.
+    DivisionByZero(String),
+    /// A quality an encoder refuses, a canvas without a width or a height — the `ValueError` of GD —, the empty
+    /// name of an attribute to set on an SVG — the one of `DOMElement::setAttribute()`.
+    Value(String),
+    /// An offset left out beside the other one — the `TypeError` of the PHP.
+    Type(String),
+    /// A format the image driver does not write — the `NotSupportedException` of Intervention Image.
+    NotSupported(String),
+    /// An image that cannot be written — the `EncoderException` of Intervention Image.
+    Encoder(String),
+    /// An attribute to set on an SVG whose name is not one XML takes — the `DOMException` of
+    /// `DOMElement::setAttribute()`.
+    Dom(String),
 }
 
 impl FileProviderError {
@@ -60,6 +84,17 @@ impl FileProviderError {
     /// `@blackcube/fileprovider` leaves it out.
     pub fn no_filesystems() -> FileProviderError {
         FileProviderError::Runtime("No filesystems configured.".to_string())
+    }
+
+    /// `CacheFile` is told no folder to write in. As for [`FileProviderError::no_filesystems`], the PHP goes on with
+    /// where its configuration is set: left out.
+    pub fn cache_path_not_configured() -> FileProviderError {
+        FileProviderError::Runtime("cachePath is not configured.".to_string())
+    }
+
+    /// `CacheFile` is told no URL its folder is served at.
+    pub fn cache_url_not_configured() -> FileProviderError {
+        FileProviderError::Runtime("cacheUrl is not configured.".to_string())
     }
 
     /// A character that is not to be in a path.
@@ -189,6 +224,65 @@ impl FileProviderError {
         ))
     }
 
+    /// An image driver no name tells.
+    pub fn unknown_driver(name: &str) -> FileProviderError {
+        FileProviderError::InvalidArgument(format!("Unknown driver: {name}"))
+    }
+
+    /// An image driver that is known and that this build does not hold.
+    pub fn driver_not_available(name: &str) -> FileProviderError {
+        FileProviderError::InvalidArgument(format!("Driver \"{name}\" is not available"))
+    }
+
+    /// An image, a watermark or a colour that cannot be read.
+    pub fn unable_to_decode_input() -> FileProviderError {
+        FileProviderError::Decoder("Unable to decode input".to_string())
+    }
+
+    /// A width or a height below 1, as Intervention Image tells it.
+    pub fn geometry(message: &str) -> FileProviderError {
+        FileProviderError::Geometry(message.to_string())
+    }
+
+    /// A size of zero the PHP divides by.
+    pub fn division_by_zero() -> FileProviderError {
+        FileProviderError::DivisionByZero("Division by zero".to_string())
+    }
+
+    /// What GD refuses, as the PHP tells it.
+    pub fn value(message: &str) -> FileProviderError {
+        FileProviderError::Value(message.to_string())
+    }
+
+    /// `crop()` told an offset on x and none on y.
+    pub fn crop_without_offset_y() -> FileProviderError {
+        FileProviderError::Type(
+            "Intervention\\Image\\Image::crop(): Argument #4 ($offset_y) must be of type int, null given".to_string(),
+        )
+    }
+
+    /// A format the image driver does not write.
+    pub fn unsupported_output_format(format: &str) -> FileProviderError {
+        FileProviderError::NotSupported(format!("Unsupported output format: {format}"))
+    }
+
+    /// An image that cannot be written, with what the encoder tells.
+    pub fn encoder(message: &str) -> FileProviderError {
+        FileProviderError::Encoder(message.to_string())
+    }
+
+    /// An attribute to set on an SVG without a name.
+    pub fn empty_attribute_name() -> FileProviderError {
+        FileProviderError::Value(
+            "DOMElement::setAttribute(): Argument #1 ($qualifiedName) must not be empty".to_string(),
+        )
+    }
+
+    /// An attribute to set on an SVG under a name XML does not take.
+    pub fn invalid_attribute_name() -> FileProviderError {
+        FileProviderError::Dom("Invalid Character Error".to_string())
+    }
+
     /// The name of the error in the PHP, without its namespace.
     pub fn name(&self) -> &'static str {
         match self {
@@ -211,6 +305,15 @@ impl FileProviderError {
             FileProviderError::UnableToCheckDirectoryExistence(_) => "UnableToCheckDirectoryExistence",
             FileProviderError::InvalidConfiguration(_) => "InvalidConfigurationException",
             FileProviderError::S3(_) => "S3Exception",
+            FileProviderError::InvalidArgument(_) => "InvalidArgumentException",
+            FileProviderError::Decoder(_) => "DecoderException",
+            FileProviderError::Geometry(_) => "GeometryException",
+            FileProviderError::DivisionByZero(_) => "DivisionByZeroError",
+            FileProviderError::Value(_) => "ValueError",
+            FileProviderError::Type(_) => "TypeError",
+            FileProviderError::NotSupported(_) => "NotSupportedException",
+            FileProviderError::Encoder(_) => "EncoderException",
+            FileProviderError::Dom(_) => "DOMException",
         }
     }
 
@@ -235,7 +338,16 @@ impl FileProviderError {
             | FileProviderError::UnableToCheckFileExistence(message)
             | FileProviderError::UnableToCheckDirectoryExistence(message)
             | FileProviderError::InvalidConfiguration(message)
-            | FileProviderError::S3(message) => message,
+            | FileProviderError::S3(message)
+            | FileProviderError::InvalidArgument(message)
+            | FileProviderError::Decoder(message)
+            | FileProviderError::Geometry(message)
+            | FileProviderError::DivisionByZero(message)
+            | FileProviderError::Value(message)
+            | FileProviderError::Type(message)
+            | FileProviderError::NotSupported(message)
+            | FileProviderError::Encoder(message)
+            | FileProviderError::Dom(message) => message,
         }
     }
 }

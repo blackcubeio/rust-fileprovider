@@ -1,0 +1,568 @@
+[
+    {
+        "name": "simple",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"red\"/>\n</svg>\n",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\" class=\"w-5 h-5 text-primary\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"red\"/>\n</svg>",
+        "changed": true
+    },
+    {
+        "name": "simple several",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"red\"/>\n</svg>\n",
+        "options": {
+            "class": "icon",
+            "id": "my-icon",
+            "data-tooltip": "Hello",
+            "width": "24px",
+            "height": "24px",
+            "aria-label": "Weather icon"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24px\" height=\"24px\" viewBox=\"0 0 100 100\" class=\"icon\" id=\"my-icon\" data-tooltip=\"Hello\" aria-label=\"Weather icon\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"red\"/>\n</svg>",
+        "changed": true
+    },
+    {
+        "name": "svgrepo",
+        "source": "<?xml version=\"1.0\" encoding=\"utf-8\"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->\n<svg width=\"800px\" height=\"800px\" viewBox=\"0 0 36 36\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\" role=\"img\" class=\"iconify iconify--twemoji\" preserveAspectRatio=\"xMidYMid meet\"><path fill=\"#F4900C\" d=\"M13.917 36a.417.417 0 0 1-.371-.607L17 29h-5.078c-.174 0-.438-.031-.562-.297c-.114-.243-.057-.474.047-.703L15 19c.078-.067 6.902.393 7 .393a.417.417 0 0 1 .369.608l-3.817 6h5.032c.174 0 .329.108.391.271a.418.418 0 0 1-.119.461l-9.666 9.166a.422.422 0 0 1-.273.101z\"></path><path fill=\"#E1E8ED\" d=\"M28 4c-.825 0-1.62.125-2.369.357A6.498 6.498 0 0 0 19.5 0c-3.044 0-5.592 2.096-6.299 4.921A4.459 4.459 0 0 0 10.5 4A4.5 4.5 0 0 0 6 8.5c0 .604.123 1.178.339 1.704A4.98 4.98 0 0 0 5 10c-2.762 0-5 2.238-5 5s2.238 5 5 5h23a8 8 0 1 0 0-16z\"></path></svg>\n",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"800px\" height=\"800px\" viewBox=\"0 0 36 36\" aria-hidden=\"true\" role=\"img\" class=\"w-5 h-5 text-primary\" preserveAspectRatio=\"xMidYMid meet\"><path fill=\"#F4900C\" d=\"M13.917 36a.417.417 0 0 1-.371-.607L17 29h-5.078c-.174 0-.438-.031-.562-.297c-.114-.243-.057-.474.047-.703L15 19c.078-.067 6.902.393 7 .393a.417.417 0 0 1 .369.608l-3.817 6h5.032c.174 0 .329.108.391.271a.418.418 0 0 1-.119.461l-9.666 9.166a.422.422 0 0 1-.273.101z\"/><path fill=\"#E1E8ED\" d=\"M28 4c-.825 0-1.62.125-2.369.357A6.498 6.498 0 0 0 19.5 0c-3.044 0-5.592 2.096-6.299 4.921A4.459 4.459 0 0 0 10.5 4A4.5 4.5 0 0 0 6 8.5c0 .604.123 1.178.339 1.704A4.98 4.98 0 0 0 5 10c-2.762 0-5 2.238-5 5s2.238 5 5 5h23a8 8 0 1 0 0-16z\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "svgrepo several",
+        "source": "<?xml version=\"1.0\" encoding=\"utf-8\"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->\n<svg width=\"800px\" height=\"800px\" viewBox=\"0 0 36 36\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\" role=\"img\" class=\"iconify iconify--twemoji\" preserveAspectRatio=\"xMidYMid meet\"><path fill=\"#F4900C\" d=\"M13.917 36a.417.417 0 0 1-.371-.607L17 29h-5.078c-.174 0-.438-.031-.562-.297c-.114-.243-.057-.474.047-.703L15 19c.078-.067 6.902.393 7 .393a.417.417 0 0 1 .369.608l-3.817 6h5.032c.174 0 .329.108.391.271a.418.418 0 0 1-.119.461l-9.666 9.166a.422.422 0 0 1-.273.101z\"></path><path fill=\"#E1E8ED\" d=\"M28 4c-.825 0-1.62.125-2.369.357A6.498 6.498 0 0 0 19.5 0c-3.044 0-5.592 2.096-6.299 4.921A4.459 4.459 0 0 0 10.5 4A4.5 4.5 0 0 0 6 8.5c0 .604.123 1.178.339 1.704A4.98 4.98 0 0 0 5 10c-2.762 0-5 2.238-5 5s2.238 5 5 5h23a8 8 0 1 0 0-16z\"></path></svg>\n",
+        "options": {
+            "class": "icon",
+            "id": "my-icon",
+            "data-tooltip": "Hello",
+            "width": "24px",
+            "height": "24px",
+            "aria-label": "Weather icon"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"24px\" height=\"24px\" viewBox=\"0 0 36 36\" aria-hidden=\"true\" role=\"img\" class=\"icon\" preserveAspectRatio=\"xMidYMid meet\" id=\"my-icon\" data-tooltip=\"Hello\" aria-label=\"Weather icon\"><path fill=\"#F4900C\" d=\"M13.917 36a.417.417 0 0 1-.371-.607L17 29h-5.078c-.174 0-.438-.031-.562-.297c-.114-.243-.057-.474.047-.703L15 19c.078-.067 6.902.393 7 .393a.417.417 0 0 1 .369.608l-3.817 6h5.032c.174 0 .329.108.391.271a.418.418 0 0 1-.119.461l-9.666 9.166a.422.422 0 0 1-.273.101z\"/><path fill=\"#E1E8ED\" d=\"M28 4c-.825 0-1.62.125-2.369.357A6.498 6.498 0 0 0 19.5 0c-3.044 0-5.592 2.096-6.299 4.921A4.459 4.459 0 0 0 10.5 4A4.5 4.5 0 0 0 6 8.5c0 .604.123 1.178.339 1.704A4.98 4.98 0 0 0 5 10c-2.762 0-5 2.238-5 5s2.238 5 5 5h23a8 8 0 1 0 0-16z\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "special option values",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><rect width=\"10\" height=\"10\"/></svg>",
+        "options": {
+            "class": "a \"q\" <b> & c",
+            "data-text": "é\nligne\ttab",
+            "title": "l'été"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" class=\"a &quot;q&quot; &lt;b&gt; &amp; c\" data-text=\"&#xE9;&#10;ligne&#9;tab\" title=\"l'&#xE9;t&#xE9;\"><rect width=\"10\" height=\"10\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "declaration and comment before the root",
+        "source": "<?xml version=\"1.0\"?>\n<!-- made by hand -->\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><rect width=\"10\" height=\"10\"/></svg>\n<!-- after -->\n",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" class=\"w-5 h-5 text-primary\"><rect width=\"10\" height=\"10\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "single quotes and spaces in tags",
+        "source": "<svg  xmlns='http://www.w3.org/2000/svg'\n     viewBox='0 0 10 10'   width = \"10\" ><rect  width='10'\theight='10'  /></svg >",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" width=\"10\" class=\"w-5 h-5 text-primary\"><rect width=\"10\" height=\"10\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "empty elements written open and closed",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><g></g><path d=\"M0 0\" ></path><defs> </defs><g/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><g/><path d=\"M0 0\"/><defs> </defs><g/></svg>",
+        "changed": true
+    },
+    {
+        "name": "xlink namespace",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 10 10\"><defs><circle id=\"c\" r=\"2\"/></defs><use xlink:href=\"#c\" x=\"5\" y=\"5\"/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 10 10\" class=\"w-5 h-5 text-primary\"><defs><circle id=\"c\" r=\"2\"/></defs><use xlink:href=\"#c\" x=\"5\" y=\"5\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "namespace declarations after the attributes",
+        "source": "<svg viewBox=\"0 0 10 10\" class=\"old\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" xmlns=\"http://www.w3.org/2000/svg\" height=\"10\"><use xlink:href=\"#c\"/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" class=\"w-5 h-5 text-primary\" width=\"10\" height=\"10\"><use xlink:href=\"#c\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "namespace declared on a child",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><g id=\"a\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"g\"><use xlink:href=\"#c\"/></g><metadata><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" about=\"x\"/></metadata></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><g xmlns:xlink=\"http://www.w3.org/1999/xlink\" id=\"a\" class=\"g\"><use xlink:href=\"#c\"/></g><metadata><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" about=\"x\"/></metadata></svg>",
+        "changed": true
+    },
+    {
+        "name": "prefixed root",
+        "source": "<svg:svg xmlns:svg=\"http://www.w3.org/2000/svg\"><svg:rect width=\"1\" height=\"1\"/></svg:svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg:svg xmlns:svg=\"http://www.w3.org/2000/svg\"><svg:rect width=\"1\" height=\"1\"/></svg:svg>",
+        "changed": false
+    },
+    {
+        "name": "no namespace",
+        "source": "<svg viewBox=\"0 0 10 10\"><rect width=\"10\" height=\"10\"/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg viewBox=\"0 0 10 10\" class=\"w-5 h-5 text-primary\"><rect width=\"10\" height=\"10\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "entities in text",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><text>a &amp; b &lt; c &gt; d &quot;e&quot; &apos;f&apos; &#233; &#xE9; &#x1F600; \"g\" 'h' > i</text></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><text>a &amp; b &lt; c &gt; d \"e\" 'f' é é 😀 \"g\" 'h' &gt; i</text></svg>",
+        "changed": true
+    },
+    {
+        "name": "raw unicode without encoding",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><title>été 😀 — ok</title><text font-family=\"Écriture\">é</text></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><title>été 😀 — ok</title><text font-family=\"&#xC9;criture\">é</text></svg>",
+        "changed": true
+    },
+    {
+        "name": "raw unicode with utf-8 declared",
+        "source": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"><title>été 😀 — ok</title><text font-family=\"Écriture\">é</text></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><title>été 😀 — ok</title><text font-family=\"Écriture\">é</text></svg>",
+        "changed": true
+    },
+    {
+        "name": "raw unicode with utf-8 declared lower case",
+        "source": "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"no\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"><title>été</title></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><title>été</title></svg>",
+        "changed": true
+    },
+    {
+        "name": "cdata comment and processing instruction",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><style><![CDATA[ .a > .b { fill: red; } /* & < */ ]]></style><!-- a comment - with > < & \"dashes\" --><?php echo 1; ?><?target?><script>if (a &lt; b) {}</script><![CDATA[]]><![CDATA[a]]>b</svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><style><![CDATA[ .a > .b { fill: red; } /* & < */ ]]></style><!-- a comment - with > < & \"dashes\" --><?php echo 1; ?><?target?><script>if (a &lt; b) {}</script><![CDATA[a]]>b</svg>",
+        "changed": true
+    },
+    {
+        "name": "malformed comment with a double dash",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><!-- a -- b --><rect/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\"><!-- a -- b --><rect/></svg>",
+        "changed": false
+    },
+    {
+        "name": "malformed self closing",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"2\"/ ></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"2\"/ ></svg>",
+        "changed": false
+    },
+    {
+        "name": "malformed stray ampersand",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><text>a & b</text></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\"><text>a & b</text></svg>",
+        "changed": false
+    },
+    {
+        "name": "malformed stray less than in attribute",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect a=\"x<y\"/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect a=\"x<y\"/></svg>",
+        "changed": false
+    },
+    {
+        "name": "malformed two roots",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect/></svg><svg/>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect/></svg><svg/>",
+        "changed": false
+    },
+    {
+        "name": "malformed text after the root",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect/></svg>trailing",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect/></svg>trailing",
+        "changed": false
+    },
+    {
+        "name": "malformed mismatched tags",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><g></h></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\"><g></h></svg>",
+        "changed": false
+    },
+    {
+        "name": "malformed attribute without quotes",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=10><rect/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=10><rect/></svg>",
+        "changed": false
+    },
+    {
+        "name": "malformed attribute without value",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" hidden><rect/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" hidden><rect/></svg>",
+        "changed": false
+    },
+    {
+        "name": "malformed declaration not at the start",
+        "source": "\n<?xml version=\"1.0\"?><svg xmlns=\"http://www.w3.org/2000/svg\"><rect/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "\n<?xml version=\"1.0\"?><svg xmlns=\"http://www.w3.org/2000/svg\"><rect/></svg>",
+        "changed": false
+    },
+    {
+        "name": "unicode option without encoding",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect/></svg>",
+        "options": {
+            "title": "été 😀 — ok"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" title=\"&#xE9;t&#xE9; &#x1F600; &#x2014; ok\"><rect/></svg>",
+        "changed": true
+    },
+    {
+        "name": "unicode option with utf-8 declared",
+        "source": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><svg xmlns=\"http://www.w3.org/2000/svg\" lang=\"é😀\"><rect/></svg>",
+        "options": {
+            "title": "été 😀 — ok"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" lang=\"é😀\" title=\"été 😀 — ok\"><rect/></svg>",
+        "changed": true
+    },
+    {
+        "name": "unicode with latin1 declared",
+        "source": "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?><svg xmlns=\"http://www.w3.org/2000/svg\" lang=\"x\"><text>a</text></svg>",
+        "options": {
+            "title": "été"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" lang=\"x\" title=\"été\"><text>a</text></svg>",
+        "changed": true
+    },
+    {
+        "name": "unicode with us-ascii declared",
+        "source": "<?xml version=\"1.0\" encoding=\"US-ASCII\"?><svg xmlns=\"http://www.w3.org/2000/svg\" lang=\"x\"><text>a</text></svg>",
+        "options": {
+            "title": "été"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" lang=\"x\" title=\"été\"><text>a</text></svg>",
+        "changed": true
+    },
+    {
+        "name": "namespace option on a root without namespace",
+        "source": "<svg viewBox=\"0 0 10 10\"><rect/></svg>",
+        "options": {
+            "xmlns": "http://www.w3.org/2000/svg",
+            "class": "c"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" class=\"c\"><rect/></svg>",
+        "changed": true
+    },
+    {
+        "name": "namespace option already declared",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><rect/></svg>",
+        "options": {
+            "xmlns:xlink": "http://example.test/other",
+            "class": "c"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" class=\"c\"><rect/></svg>",
+        "changed": true
+    },
+    {
+        "name": "control characters in text and attributes",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" a=\"x&#x7F;y&#xA0;z\"><text>x&#x7F;y&#xA0;z&#x85; </text></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" a=\"xy&#xA0;z\" class=\"w-5 h-5 text-primary\"><text>xy z </text></svg>",
+        "changed": true
+    },
+    {
+        "name": "doctype entity declared and unused",
+        "source": "<!DOCTYPE svg [<!ENTITY a \"b\">]><svg xmlns=\"http://www.w3.org/2000/svg\" lang=\"é\"><text>&amp;a; &lt; é</text></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" lang=\"&#xE9;\" class=\"w-5 h-5 text-primary\"><text>&amp;a; &lt; é</text></svg>",
+        "changed": true
+    },
+    {
+        "name": "doctype entity inside an attribute with text",
+        "source": "<!DOCTYPE svg [<!ENTITY a \"b\"><!ENTITY q '\"x\" &lt; y'>]><svg xmlns=\"http://www.w3.org/2000/svg\" title=\"1 &a; 2 &amp; 3 &q; é\"><text>x&a;y&q;z é</text></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" title=\"1 &a; 2 &amp; 3 &q; &#xE9;\" class=\"w-5 h-5 text-primary\"><text>x&a;y&q;z é</text></svg>",
+        "changed": true
+    },
+    {
+        "name": "predefined entities in attributes",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" a=\"&apos;&quot;&lt;&gt;&amp;\" b='&apos;\"'><text>&apos;&quot;</text></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" a=\"'&quot;&lt;&gt;&amp;\" b=\"'&quot;\" class=\"w-5 h-5 text-primary\"><text>'\"</text></svg>",
+        "changed": true
+    },
+    {
+        "name": "special characters in attributes",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect a=\"x&lt;y\" b=\"&quot;q&quot;\" c='\"' d=\"it's\" e=\"a&amp;b\" f=\"x>y\" g=\"tab\there\" h=\"line\nbreak\" i=\"ref&#10;line&#9;tab&#13;cr\" j=\"&#233;\"/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><rect a=\"x&lt;y\" b=\"&quot;q&quot;\" c=\"&quot;\" d=\"it's\" e=\"a&amp;b\" f=\"x&gt;y\" g=\"tab here\" h=\"line break\" i=\"ref&#10;line&#9;tab&#13;cr\" j=\"&#xE9;\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "carriage returns",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\">\r\n<text>a\r\nb\rc&#13;d</text>\r\n</svg>\r\n",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\">\n<text>a\nb\nc&#13;d</text>\n</svg>",
+        "changed": true
+    },
+    {
+        "name": "doctype with public id",
+        "source": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" viewBox=\"0 0 10 10\"><rect width=\"10\" height=\"10\"/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" viewBox=\"0 0 10 10\" class=\"w-5 h-5 text-primary\"><rect width=\"10\" height=\"10\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "doctype entities in the namespaces",
+        "source": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE svg [\n  <!ENTITY ns_svg \"http://www.w3.org/2000/svg\">\n  <!ENTITY ns_xlink \"http://www.w3.org/1999/xlink\">\n  <!ENTITY color \"#ff0000\">\n  <!ENTITY label \"an &amp; entity\">\n]>\n<svg xmlns=\"&ns_svg;\" xmlns:xlink=\"&ns_xlink;\" viewBox=\"0 0 10 10\" data-ns=\"&ns_svg;\"><rect fill=\"&color;\" width=\"10\" height=\"10\"/><text>&label; and &color;</text><use xlink:href=\"#a\"/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"&ns_svg;\" xmlns:xlink=\"&ns_xlink;\" viewBox=\"0 0 10 10\" data-ns=\"&ns_svg;\" class=\"w-5 h-5 text-primary\"><rect fill=\"&color;\" width=\"10\" height=\"10\"/><text>&label; and &color;</text><use xlink:href=\"#a\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "undeclared namespace prefix",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><use xlink:href=\"#c\"/><sodipodi:namedview id=\"n\"/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><use xlink:href=\"#c\"/><sodipodi:namedview id=\"n\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "undefined entity",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><text>a&nbsp;b</text></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\"><text>a&nbsp;b</text></svg>",
+        "changed": false
+    },
+    {
+        "name": "malformed unclosed",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><g><rect width=\"1\"></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\"><g><rect width=\"1\"></svg>",
+        "changed": false
+    },
+    {
+        "name": "malformed duplicate attribute",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" width=\"2\"><rect/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" width=\"2\"><rect/></svg>",
+        "changed": false
+    },
+    {
+        "name": "malformed text only",
+        "source": "not an svg at all",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "not an svg at all",
+        "changed": false
+    },
+    {
+        "name": "root is not svg",
+        "source": "<html><body><svg xmlns=\"http://www.w3.org/2000/svg\"/></body></html>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<html><body><svg xmlns=\"http://www.w3.org/2000/svg\"/></body></html>",
+        "changed": false
+    },
+    {
+        "name": "upper case root",
+        "source": "<SVG xmlns=\"http://www.w3.org/2000/svg\"><rect/></SVG>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<SVG xmlns=\"http://www.w3.org/2000/svg\"><rect/></SVG>",
+        "changed": false
+    },
+    {
+        "name": "text around the root",
+        "source": "\n\n  <svg xmlns=\"http://www.w3.org/2000/svg\">\n  <rect/>\n</svg>\n\n",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\">\n  <rect/>\n</svg>",
+        "changed": true
+    },
+    {
+        "name": "byte order mark",
+        "source": "﻿<svg xmlns=\"http://www.w3.org/2000/svg\"><rect/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><rect/></svg>",
+        "changed": true
+    },
+    {
+        "name": "self closing with spaces",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><circle  r=\"1\"  /><circle r=\"2\"\n/></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><circle r=\"1\"/><circle r=\"2\"/></svg>",
+        "changed": true
+    },
+    {
+        "name": "xml attributes",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" xml:space=\"preserve\" xml:lang=\"fr\"><text xml:space=\"preserve\">  a  </text></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" xml:space=\"preserve\" xml:lang=\"fr\" class=\"w-5 h-5 text-primary\"><text xml:space=\"preserve\">  a  </text></svg>",
+        "changed": true
+    },
+    {
+        "name": "option replaces an existing attribute in place",
+        "source": "<svg class=\"old\" xmlns=\"http://www.w3.org/2000/svg\" id=\"keep\" width=\"800px\" height=\"800px\" viewBox=\"0 0 10 10\"><rect/></svg>",
+        "options": {
+            "class": "icon",
+            "id": "my-icon",
+            "data-tooltip": "Hello",
+            "width": "24px",
+            "height": "24px",
+            "aria-label": "Weather icon"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icon\" id=\"my-icon\" width=\"24px\" height=\"24px\" viewBox=\"0 0 10 10\" data-tooltip=\"Hello\" aria-label=\"Weather icon\"><rect/></svg>",
+        "changed": true
+    },
+    {
+        "name": "option names in upper case and with a prefix",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 10 10\"><rect/></svg>",
+        "options": {
+            "viewBox": "0 0 24 24",
+            "xlink:title": "t",
+            "xml:lang": "en",
+            "Class": "c"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 24 24\" xlink:title=\"t\" xml:lang=\"en\" Class=\"c\"><rect/></svg>",
+        "changed": true
+    },
+    {
+        "name": "option that redefines the namespace",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><rect/></svg>",
+        "options": {
+            "xmlns": "http://example.test/ns",
+            "xmlns:x": "http://example.test/x"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\" xmlns:x=\"http://example.test/x\"><rect/></svg>",
+        "changed": true
+    },
+    {
+        "name": "numeric option values",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect/></svg>",
+        "options": {
+            "width": "24",
+            "height": "24",
+            "stroke-width": "1.5",
+            "hidden": ""
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" stroke-width=\"1.5\" hidden=\"\"><rect/></svg>",
+        "changed": true
+    },
+    {
+        "name": "deep nesting and mixed content",
+        "source": "<svg xmlns=\"http://www.w3.org/2000/svg\"><g><g><text>a<tspan>b</tspan>c<tspan/>d</text></g></g></svg>",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"w-5 h-5 text-primary\"><g><g><text>a<tspan>b</tspan>c<tspan/>d</text></g></g></svg>",
+        "changed": true
+    },
+    {
+        "name": "empty content",
+        "source": "",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "",
+        "changed": false
+    },
+    {
+        "name": "whitespace content",
+        "source": "  \n ",
+        "options": {
+            "class": "w-5 h-5 text-primary"
+        },
+        "output": "  \n ",
+        "changed": false
+    }
+]

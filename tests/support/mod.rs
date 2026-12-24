@@ -245,6 +245,37 @@ pub fn s3_measurement() -> Value {
     serde_json::from_str(include_str!("php-flysystem-aws-s3.json")).expect("the measurement is a JSON")
 }
 
+/// The measurement taken on the image stack of the PHP — PHP 8.5, GD 2.3.3, Intervention Image 3.11:
+/// `php-image.json`, its sources and its marks in hexadecimal, one case a line.
+pub fn image_measurement() -> Value {
+    serde_json::from_str(include_str!("php-image.json")).expect("the measurement is a JSON")
+}
+
+/// The measurement taken on the same PHP of a JPEG read under each EXIF orientation: `php-image-orientation.json`.
+pub fn image_orientation_measurement() -> Value {
+    serde_json::from_str(include_str!("php-image-orientation.json")).expect("the measurement is a JSON")
+}
+
+/// The measurement taken on `CacheFile` of the PHP — PHP 8.5, GD 2.3.3: `php-cache-file.json`, the URL it gives
+/// and what it writes in its cache folder for 129 chains of calls over 21 stored files, one case a line.
+pub fn cache_file_measurement() -> Value {
+    serde_json::from_str(include_str!("php-cache-file.json")).expect("the measurement is a JSON")
+}
+
+/// The measurement taken on `CacheFile::svg($options)` of the PHP — PHP 8.5 and libxml: `php-svg.json`, the one
+/// `@blackcube/fileprovider` is tested against, 60 SVG with the options set on them and what the PHP gives back.
+pub fn svg_measurement() -> Value {
+    serde_json::from_str(include_str!("php-svg.json")).expect("the measurement is a JSON")
+}
+
+/// The measurement taken on `DOMElement::setAttribute()` of the PHP — PHP 8.5, libxml 2.9.13: `php-svg-names.json`,
+/// the ranges of code points it takes at the head of a name (`start`) and after a letter (`next`), what it does of
+/// 14 names (`names`, by their bytes in hexadecimal) and what `saveXML()` writes of 11 characters set in a value
+/// (`values`, in hexadecimal by code point).
+pub fn svg_names_measurement() -> Value {
+    serde_json::from_str(include_str!("php-svg-names.json")).expect("the measurement is a JSON")
+}
+
 /// A content the measurement writes in hexadecimal.
 pub fn hex(written: &str) -> Vec<u8> {
     (0..written.len())
@@ -288,4 +319,14 @@ pub fn bin2hex(bytes: &[u8]) -> String {
 /// The image of the tests of the PHP, 200x150.
 pub fn test_image() -> Vec<u8> {
     include_bytes!("../data/test-image.jpg").to_vec()
+}
+
+/// The SVG of the tests of the PHP: a red circle.
+pub fn test_simple_svg() -> Vec<u8> {
+    include_bytes!("../data/test-simple.svg").to_vec()
+}
+
+/// The SVG of the tests of the PHP that comes from a library of icons, its root loaded with attributes.
+pub fn test_svgrepo_svg() -> Vec<u8> {
+    include_bytes!("../data/test-svgrepo.svg").to_vec()
 }

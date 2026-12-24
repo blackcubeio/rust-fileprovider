@@ -2,14 +2,16 @@
 
 Several filesystems under aliases, one API: a path carries its alias (`@blfs/images/photo.jpg`, `@bltmp/upload.jpg`)
 and the operation goes to the filesystem that serves it — reading, writing, listing, moving and copying, from one
-filesystem to another included. The Rust port of `blackcube/fileprovider`: the same aliases, the same operations, the
-same errors under the same names — each filesystem measured against its PHP twin. Asynchronous, on tokio.
+filesystem to another included. An image is scaled, cropped, turned or converted on the way, and `CacheFile` gives the
+URL of a derived file, written once in a cache folder. The Rust port of `blackcube/fileprovider`: the same aliases, the
+same operations, the same errors under the same names, the same names of cached files — each part measured against
+its PHP twin. Asynchronous, on tokio.
 
 ## Installation
 
 ```toml
 [dependencies]
-blackcube-fileprovider = "1.0"
+blackcube-fileprovider = "1.1"
 ```
 
 The S3 filesystem comes with the feature `s3`, off by default — as the PHP leaves `league/flysystem-aws-s3-v3` to the
@@ -17,8 +19,12 @@ application:
 
 ```toml
 [dependencies]
-blackcube-fileprovider = { version = "1.0", features = ["s3"] }
+blackcube-fileprovider = { version = "1.1", features = ["s3"] }
 ```
+
+The image driver comes with the feature `image`, on by default. Without it — `default-features = false` — the image
+methods are still there and nothing is rendered: an image comes out as it was stored, as in the PHP without
+`intervention/image`.
 
 ## Usage
 
@@ -63,6 +69,9 @@ A path without a known alias goes to the default filesystem (`@blfs`).
 | S3 | `S3Filesystem`, under a prefix of a bucket of an S3 or of an S3-compatible store (MinIO); `S3FilesystemOptions` — feature `s3` |
 | Listing | `ListEntry`, `EntryType`: the path, the size, the date and the visibility of each entry |
 | Paths | `normalize_path()`: a traversal out of the root and a control or unassigned character are refused |
+| Images | `FileProvider`: `scale()`, `cover()`, `pad()`, `crop()`, `rotate()`, `flip()`, `grayscale()`, `blur()`, `watermark()`, `quality()`, `format()` — see [Images](#images) |
+| Image driver | `ImageManagerFactory`, `ImageDriver`; `set_image_driver()`, `get_image_driver()`; the environment variable `FILESYSTEM_IMAGE_DRIVER` — feature `image`, a default one |
+| Derived files | `CacheFile`, `CacheFileOptions`: `from()`, the image methods, `webp()`, `png()`, `jpg()`, `thumbnail()`, `get_url()`, `svg()`, `svg_file()` — see [Derived files](#derived-files) |
 | Errors | `FileProviderError`, under the names and with the messages of the PHP |
 
 ## S3
@@ -108,10 +117,120 @@ What it answers is what `FlysystemAwsS3` of the PHP was measured to answer:
 - The reason at the end of the message of an error is the code and the message of the S3 (`NoSuchKey: The specified
   key does not exist.`), where the PHP has the sentence of its SDK.
 
+## Images
+
+Each image method gives a clone of the provider with one more operation; the clone applies them, in the order they
+were asked, to the images it reads and writes — the provider it was taken from is left as it was:
+
+```rust
+// Read: the stored file is left as it is, the image comes out rendered.
+let thumbnail = provider.cover(300, 200).quality(80).read("@blfs/images/photo.jpg").await?;
+
+// Write: the image is rendered, then stored.
+provider.scale(Some(1600), None).format("webp").write("@blfs/images/photo.webp", &bytes, FileConfig::default()).await?;
+```
+
+| Method | |
+|---|---|
+| `scale(width, height)` | inside a width, a height or both, the proportions kept |
+| `cover(width, height)` | the area filled: scaled, then cropped at its center |
+| `pad(width, height, background)` | the whole image inside the area, at its center, on a background (`#rgb`, `#rrggbb`, with an alpha or not, `rgb()`, `rgba()`, an HTML name, `transparent`) |
+| `crop(width, height, x, y)` | an area cut out from the offset `(x, y)`; without `x`, the same as `cover()` |
+| `rotate(angle)` | counter-clockwise, in degrees |
+| `flip(direction)` | `horizontal`, or any other direction for top to bottom |
+| `grayscale()` | shades of gray |
+| `blur(amount)` | blurred `amount` times |
+| `watermark(image, position, padding)` | an image of the local disk laid over, at a named position (`top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`) |
+| `quality(quality)` | the quality the image is encoded at, `90` when none is told; the first one told is kept |
+| `format(format)` | `jpg`, `png`, `gif` or `webp`, the format of the source when none is told; the first one told is kept |
+
+The driver reads and writes JPEG, PNG, GIF — animated ones included — and WebP, in Rust alone: no library to install.
+Any other content goes through untouched. It renders as the GD driver of Intervention Image 3 does: the sizes, the
+positions, the transparency and the orientation an EXIF tells are the ones measured on the PHP, and the pixels of a
+PNG rendered from a PNG, a GIF or a WebP are the same ones.
+
+The driver is told by the environment variable `FILESYSTEM_IMAGE_DRIVER`, `image` when it is not set — the driver
+above, the only one for now. A name that is not known is refused when the provider is built (`Unknown driver: gd`), a
+driver the build does not hold too. `set_image_driver(Some("image"))` tells it in the code, as the `$imageDriver` of
+the constructor of the PHP does.
+
+Where it leaves the PHP:
+
+- A WebP is always written without loss: `quality()` does not change it.
+- `bmp`, `avif`, `tiff` and `tif` are not written — `format("avif")` is the error `NotSupportedException` — and a BMP,
+  an AVIF or a TIFF that is stored goes through untouched.
+- A GIF takes the palette of the crate `image`, not the one GD computes; a JPEG and a WebP are written by the encoders
+  of the crate `image`: their pixels are close to the ones of the PHP, not the same ones.
+- A colour written `cmyk()`, `hsv()` or `hsl()` is not read (`DecoderException`).
+- `watermark()` takes the path of a file of the local disk.
+
+## Derived files
+
+`CacheFile` gives the URL of a file derived from a stored one. The derived file is written in a cache folder the first
+time its URL is asked, and served from there afterwards. Its name is the one the PHP gives for the same calls —
+`<folder>/<name>-<hash>.<extension>`, the hash being the first 6 characters of the SHA-1 of the relative path followed
+by the calls:
+
+```rust
+use blackcube_fileprovider::{CacheFile, CacheFileOptions};
+
+let cache_file = CacheFile::new(CacheFileOptions {
+    file_provider: provider.clone(),
+    cache_path: Some("/var/www/public/assets".to_string()), // the cache folder
+    cache_url: Some("/assets".to_string()),                 // the URL it is served at
+});
+
+let url = cache_file.from("@blfs/images/photo.jpg").get_url().await?;
+// "/assets/images/photo-1a9f69.jpg"
+
+let scaled = cache_file.from("@blfs/images/photo.jpg").scale(Some(1600), None).get_url().await?;
+// "/assets/images/photo-8f75f0.jpg", in PHP and here
+```
+
+`from()` gives a clone for a stored file; the image methods are those of the provider, with `webp()`, `png()` and
+`jpg()` for `format()`, and each gives a clone too. `get_url()` is empty without a path and for a file that does not
+exist; it is the error `RuntimeException` when `cache_path` or `cache_url` is not told. The cache is not emptied: a
+file that is there is served as it is.
+
+`thumbnail(width, height)` is a preview of any file — one size alone makes it square:
+
+- an image (`png`, `jpg`, `jpeg`, `gif`, `webp`, `avif`): `cover()` at that size;
+- an SVG: the file as it is;
+- any other file: the icon of its extension, a PNG the crate carries (31 of them), `file` for an extension without one.
+
+```rust
+let preview = cache_file.from("@blfs/documents/report.pdf").thumbnail(Some(200), None).get_url().await?;
+```
+
+### Inline SVG
+
+`svg()` gives the content of a stored SVG, to put in a page, with attributes set on its root — an existing attribute
+is replaced, the others and the children are kept:
+
+```rust
+let icon = cache_file.from("@blfs/icons/check.svg").svg(&[("class", "w-5 h-5"), ("aria-hidden", "true")], true).await?;
+// <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" class="w-5 h-5" aria-hidden="true">…</svg>
+
+let url = cache_file.from("@blfs/icons/check.svg").svg_file().await?; // svg(&[], false)
+// "/assets/icons/check.svg"
+```
+
+The SVG is cached under its relative path, as it is stored. With options, it comes back as libxml writes it for the
+PHP (`DOMDocument::saveXML()`), byte for byte: the root alone — without the XML declaration and the DOCTYPE —, the
+namespace declarations first, an empty element as `<x/>`, the characters out of ASCII of an attribute as `&#x…;`
+unless the SVG declares an encoding. An SVG that is not well formed, or whose root is not `svg`, comes back
+untouched. An option whose name is not a name of XML is the error `DOMException` (`Invalid Character Error`), an
+empty name the error `ValueError`, as `DOMElement::setAttribute()` refuses them.
+
 ## From the PHP to Rust
 
 - `move()` and `copy()` are `move_file()` and `copy_file()`: `move` is a keyword of Rust.
-- The arguments the PHP defaults are told: `FileConfig::default()`, `list_contents(path, false)`, `get_aliases(true)`.
+- The arguments the PHP defaults are told: `FileConfig::default()`, `list_contents(path, false)`, `get_aliases(true)`,
+  `scale(Some(1600), None)`, `pad(800, 600, "#000000")`, `watermark(path, "bottom-right", 10)`, `svg(&[], true)`.
+- The image driver is told by the environment (`FILESYSTEM_IMAGE_DRIVER`) or by `set_image_driver()`, not by an
+  argument of the constructor; the PHP picks the best of `vips`, `imagick` and `gd`, there is one driver here.
+- A `CacheFile` is built from a `CacheFileOptions`, and `from()` is called on the one the application built, where
+  `CacheFile::from()` of the PHP is static; `__toString()` is `get_url()`, awaited.
 - A visibility is a `Visibility`, not a string: `"public".parse()` gives one, or the error of the PHP.
 - The MIME type of a file follows the rules below; they differ from the PHP on the texts libmagic names from their
   content.
@@ -182,6 +301,17 @@ the cases of the Cests of `blackcube/fileprovider`, and what its `FlysystemLocal
 need an S3 are left aside. With `s3` — and the `FILESYSTEM_S3_*` of `.env.example` — the Cests run on a real bucket,
 each test under a prefix of its own, emptied when it ends, along with what `FlysystemAwsS3` measured —
 `tests/support/php-flysystem-aws-s3.json`: 100 cases on the edges, 45 files to type.
+
+The images and the derived files are played against what the PHP measured too, on PHP 8.5 — GD 2.3.3 and
+Intervention Image 3.11 for the images:
+
+| Measurement | |
+|---|---|
+| `php-image.json` | 583 chains of image calls over twelve sources: the size, the format, twenty pixels, the place of a watermark, the images of a GIF, or the error |
+| `php-image-orientation.json` | the ten orientations an EXIF tells |
+| `php-cache-file.json` | 129 chains of `CacheFile` calls over 21 stored files: the URL, what is written in the cache folder, or the error |
+| `php-svg.json` | 60 SVG and the options set on them, 19 of them refused by libxml: what `svg()` gives back, byte for byte |
+| `php-svg-names.json` | the names `DOMElement::setAttribute()` takes and refuses (libxml 2.9.13), the characters it writes in a value |
 
 ## License
 
