@@ -5,6 +5,8 @@
 //!
 //! The name of a derived file is the one the PHP gives for the same calls: `<folder>/<name>-<hash>.<extension>`, the
 //! hash being the first characters of the SHA-1 of the relative path followed by the tokens of the calls.
+//!
+//! `svg()` gives the content of a stored SVG to put inline in a page, its options set as attributes of its root.
 
 use std::future::Future;
 
@@ -17,6 +19,7 @@ use crate::error::FileProviderError;
 use crate::file_provider::FileProvider;
 use crate::filesystem::Filesystem;
 use crate::filetype_icons::extension_icon;
+use crate::svg_serializer;
 
 const HASH_LENGTH: usize = 6;
 
@@ -197,10 +200,35 @@ impl CacheFile {
         clone
     }
 
-    /// The URL of the cached SVG: the stored file, written as it is in the cache folder under its relative path.
+    /// The content of an SVG, to put inline in a page: the stored file is written as it is in the cache folder
+    /// under its relative path, and its content comes back with the options set as attributes of its root, written
+    /// as libxml writes them. An SVG that is not well formed, or whose root is not `svg`, comes back untouched.
     /// Empty without a path or when the stored file does not exist.
+    ///
+    /// `options` are the attributes to set, in their order; with `inline` at `false`, the URL of the cached file
+    /// comes back instead of its content. In the PHP, `$options` is `[]` and `$inline` is `true` by default.
+    ///
+    /// An option whose name is empty, or is not a name XML takes, is refused as `DOMElement::setAttribute()`
+    /// refuses it — `ValueError`, `DOMException` — when there is a root to set it on.
+    pub async fn svg(&self, options: &[(&str, &str)], inline: bool) -> Result<String, FileProviderError> {
+        match self.cached_svg().await? {
+            Some((_, cache_url)) if inline == false => Ok(cache_url),
+            Some((cache_path, _)) => {
+                let contents = fs::read(&cache_path).await.unwrap_or_default();
+                let svg = String::from_utf8_lossy(&contents).into_owned();
+
+                match options.is_empty() == false && svg.is_empty() == false {
+                    true => svg_serializer::with_attributes(&svg, options),
+                    false => Ok(svg),
+                }
+            }
+            None => Ok(String::new()),
+        }
+    }
+
+    /// The URL of the cached SVG.
     pub async fn svg_file(&self) -> Result<String, FileProviderError> {
-        Ok(self.cached_svg().await?.map(|(_, url)| url).unwrap_or_default())
+        self.svg(&[], false).await
     }
 
     /// The URL of the derived file, written in the cache folder when it is not there yet — `__toString()` of the

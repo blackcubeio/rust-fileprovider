@@ -1,5 +1,5 @@
-//! THE EXAMPLES OF THE DOCUMENTATION — `DocExamples/CacheFileDocCest` of blackcube/fileprovider, the cases on the
-//! URL of a derived file, under their names. `@blfs/images/photo.jpg`, the image of the tests of the PHP, and the two
+//! THE EXAMPLES OF THE DOCUMENTATION — `DocExamples/CacheFileDocCest` of blackcube/fileprovider, case for case
+//! under their names. `@blfs/images/photo.jpg`, the image of the tests of the PHP, and the two
 //! SVG, `@blfs/icons/check.svg` and `@blfs/icons/weather.svg`, are written before each case. Where the Cest sets the
 //! private `path` of a `CacheFile` it built, the path is told here by `from()`; where it casts the `CacheFile` to a
 //! string, `get_url()` is awaited.
@@ -270,6 +270,65 @@ async fn thumbnail_svg() -> Result<(), FileProviderError> {
 }
 
 #[tokio::test]
+async fn svg_inline() -> Result<(), FileProviderError> {
+    let files = support::test_files();
+    let cache_file = cache_file(&files, "@blfs/icons/check.svg").await?;
+
+    let svg_content = cache_file.svg(&[], true).await?;
+    assert!(svg_content.contains("<svg") == true);
+    assert!(svg_content.contains("<circle") == true);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn svg_with_class() -> Result<(), FileProviderError> {
+    let files = support::test_files();
+    let cache_file = cache_file(&files, "@blfs/icons/check.svg").await?;
+
+    let svg_content = cache_file.svg(&[("class", "w-5 h-5 text-primary-700")], true).await?;
+    assert!(svg_content.contains("class=\"w-5 h-5 text-primary-700\"") == true);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn svg_with_multiple_attributes() -> Result<(), FileProviderError> {
+    let files = support::test_files();
+    let cache_file = cache_file(&files, "@blfs/icons/check.svg").await?;
+
+    let svg_content = cache_file
+        .svg(
+            &[
+                ("class", "icon"),
+                ("aria-hidden", "true"),
+                ("width", "24px"),
+                ("height", "24px"),
+            ],
+            true,
+        )
+        .await?;
+    assert!(svg_content.contains("class=\"icon\"") == true);
+    assert!(svg_content.contains("aria-hidden=\"true\"") == true);
+    assert!(svg_content.contains("width=\"24px\"") == true);
+    assert!(svg_content.contains("height=\"24px\"") == true);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn svg_inline_false() -> Result<(), FileProviderError> {
+    let files = support::test_files();
+    let cache_file = cache_file(&files, "@blfs/icons/check.svg").await?;
+
+    let url = cache_file.svg(&[], false).await?;
+    assert!(url.contains("/cache/") == true);
+    assert!(url.contains("<svg") == false);
+
+    Ok(())
+}
+
+#[tokio::test]
 async fn svg_file() -> Result<(), FileProviderError> {
     let files = support::test_files();
     let cache_file = cache_file(&files, "@blfs/icons/check.svg").await?;
@@ -277,6 +336,22 @@ async fn svg_file() -> Result<(), FileProviderError> {
     let url = cache_file.svg_file().await?;
     assert!(url.contains("/cache/") == true);
     assert!(url.contains("<svg") == false);
+
+    Ok(())
+}
+
+#[tokio::test]
+async fn svg_with_real_world_svg() -> Result<(), FileProviderError> {
+    let files = support::test_files();
+    let cache_file = cache_file(&files, "@blfs/icons/weather.svg").await?;
+
+    let svg_content = cache_file
+        .svg(&[("class", "w-5 h-5 text-primary-700 dark:text-primary-400")], true)
+        .await?;
+    assert!(svg_content.contains("class=\"w-5 h-5 text-primary-700 dark:text-primary-400\"") == true);
+    assert!(svg_content.contains("iconify iconify--twemoji") == false);
+    assert!(svg_content.contains("aria-hidden=\"true\"") == true);
+    assert!(svg_content.contains("role=\"img\"") == true);
 
     Ok(())
 }

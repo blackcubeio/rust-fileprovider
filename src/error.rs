@@ -58,7 +58,8 @@ pub enum FileProviderError {
     Geometry(String),
     /// A size of zero the PHP divides by — `DivisionByZeroError`.
     DivisionByZero(String),
-    /// A quality an encoder refuses, a canvas without a width or a height — the `ValueError` of GD.
+    /// A quality an encoder refuses, a canvas without a width or a height — the `ValueError` of GD —, the empty
+    /// name of an attribute to set on an SVG — the one of `DOMElement::setAttribute()`.
     Value(String),
     /// An offset left out beside the other one — the `TypeError` of the PHP.
     Type(String),
@@ -66,6 +67,9 @@ pub enum FileProviderError {
     NotSupported(String),
     /// An image that cannot be written — the `EncoderException` of Intervention Image.
     Encoder(String),
+    /// An attribute to set on an SVG whose name is not one XML takes — the `DOMException` of
+    /// `DOMElement::setAttribute()`.
+    Dom(String),
 }
 
 impl FileProviderError {
@@ -265,6 +269,18 @@ impl FileProviderError {
         FileProviderError::Encoder(message.to_string())
     }
 
+    /// An attribute to set on an SVG without a name.
+    pub fn empty_attribute_name() -> FileProviderError {
+        FileProviderError::Value(
+            "DOMElement::setAttribute(): Argument #1 ($qualifiedName) must not be empty".to_string(),
+        )
+    }
+
+    /// An attribute to set on an SVG under a name XML does not take.
+    pub fn invalid_attribute_name() -> FileProviderError {
+        FileProviderError::Dom("Invalid Character Error".to_string())
+    }
+
     /// The name of the error in the PHP, without its namespace.
     pub fn name(&self) -> &'static str {
         match self {
@@ -295,6 +311,7 @@ impl FileProviderError {
             FileProviderError::Type(_) => "TypeError",
             FileProviderError::NotSupported(_) => "NotSupportedException",
             FileProviderError::Encoder(_) => "EncoderException",
+            FileProviderError::Dom(_) => "DOMException",
         }
     }
 
@@ -327,7 +344,8 @@ impl FileProviderError {
             | FileProviderError::Value(message)
             | FileProviderError::Type(message)
             | FileProviderError::NotSupported(message)
-            | FileProviderError::Encoder(message) => message,
+            | FileProviderError::Encoder(message)
+            | FileProviderError::Dom(message) => message,
         }
     }
 }

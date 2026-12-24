@@ -262,6 +262,20 @@ pub fn cache_file_measurement() -> Value {
     serde_json::from_str(include_str!("php-cache-file.json")).expect("the measurement is a JSON")
 }
 
+/// The measurement taken on `CacheFile::svg($options)` of the PHP — PHP 8.5 and libxml: `php-svg.json`, the one
+/// `@blackcube/fileprovider` is tested against, 60 SVG with the options set on them and what the PHP gives back.
+pub fn svg_measurement() -> Value {
+    serde_json::from_str(include_str!("php-svg.json")).expect("the measurement is a JSON")
+}
+
+/// The measurement taken on `DOMElement::setAttribute()` of the PHP — PHP 8.5, libxml 2.9.13: `php-svg-names.json`,
+/// the ranges of code points it takes at the head of a name (`start`) and after a letter (`next`), what it does of
+/// 14 names (`names`, by their bytes in hexadecimal) and what `saveXML()` writes of 11 characters set in a value
+/// (`values`, in hexadecimal by code point).
+pub fn svg_names_measurement() -> Value {
+    serde_json::from_str(include_str!("php-svg-names.json")).expect("the measurement is a JSON")
+}
+
 /// A content the measurement writes in hexadecimal.
 pub fn hex(written: &str) -> Vec<u8> {
     (0..written.len())

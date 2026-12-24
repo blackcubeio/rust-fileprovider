@@ -36,12 +36,15 @@ infer = "0.22"
 md-5 = "0.11"
 sha1 = "0.11"
 tokio = { version = "1", features = ["fs", "io-util", "rt"] }
+# Les jetons d'un SVG, là où le PHP le lit avec libxml (`CacheFile::svg()`) : l'arbre et son écriture sont ici.
+xmlparser = "0.13"
 
 [dev-dependencies]
 dotenvy = "0.15"
 # Les tests relisent les images rendues, là où les Cests du PHP les relisent avec GD.
 image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
-serde_json = "1"
+# `preserve_order` : les options d'un SVG mesuré se posent dans l'ordre où la mesure les écrit.
+serde_json = { version = "1", features = ["preserve_order"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints.clippy]
