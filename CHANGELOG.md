@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-24
+
 - Derived files: `CacheFile::filetype_icon(extension)` gives a file type icon — the PNG of the extension, the one of
   `file` for an extension without one — where the PHP reads the folder `CacheFile::FILETYPE_ICONS_PATH`: a route can
   answer an icon without a cache folder.

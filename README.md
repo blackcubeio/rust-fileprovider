@@ -11,7 +11,7 @@ its PHP twin. Asynchronous, on tokio.
 
 ```toml
 [dependencies]
-blackcube-fileprovider = "1.1"
+blackcube-fileprovider = "1.2"
 ```
 
 The S3 filesystem comes with the feature `s3`, off by default — as the PHP leaves `league/flysystem-aws-s3-v3` to the
@@ -19,7 +19,7 @@ application:
 
 ```toml
 [dependencies]
-blackcube-fileprovider = { version = "1.1", features = ["s3"] }
+blackcube-fileprovider = { version = "1.2", features = ["s3"] }
 ```
 
 The image driver comes with the feature `image`, on by default. Without it — `default-features = false` — the image
