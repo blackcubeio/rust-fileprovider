@@ -414,12 +414,21 @@ name = "blackcube-fileprovider"
 version = "1.0.1"
 dependencies = [
  "aws-sdk-s3",
+ "blackcube-php-compat",
  "dotenvy",
  "image",
  "infer",
+ "md-5",
  "serde_json",
+ "sha1",
  "tokio",
 ]
+
+[[package]]
+name = "blackcube-php-compat"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "53591bf5e24070f6ffdc6b2bd375667b8f8c8ebb21c3e9708da44a664b701d4a"
 
 [[package]]
 name = "block-buffer"
