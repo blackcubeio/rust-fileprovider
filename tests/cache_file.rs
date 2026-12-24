@@ -1,7 +1,8 @@
-//! CACHEFILE — `Provider/CacheFileCest` of blackcube/fileprovider, case for case under their names: the URL of a
-//! cached SVG and the thumbnails. Where the Cest sets the private `path` of a `CacheFile` it built, the path is told
-//! here by `from()`. Then the rules of the port the Cest leaves aside: what `svg_file()` writes and when it writes
-//! nothing, a cached file that is not rendered again, the mode of the folders of the cache, the clones.
+//! CACHEFILE — `Provider/CacheFileCest` of blackcube/fileprovider, case for case under their names: the inline SVG
+//! and its options, the URL of a cached SVG, the thumbnails. Where the Cest sets the private `path` of a `CacheFile`
+//! it built, the path is told here by `from()`; where it calls `svg()` with its defaults, `svg(&[], true)` is called.
+//! Then the rules of the port the Cest leaves aside: the SVG written as it is under its relative path, a cached file
+//! that is not rendered again, the mode of the folders of the cache, the clones.
 
 mod support;
 
@@ -61,6 +62,62 @@ fn cached_image_size(files: &TestFiles, url: &str) -> (u32, u32) {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+async fn svg_returns_inline_content() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/simple.svg");
+
+    let result = cache_file.svg(&[], true).await.unwrap();
+
+    assert!(result.contains("<svg") == true);
+    assert!(result.contains("<circle") == true);
+    assert!(result.contains("fill=\"red\"") == true);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_with_class_option() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/simple.svg");
+
+    let result = cache_file
+        .svg(&[("class", "w-5 h-5 text-primary")], true)
+        .await
+        .unwrap();
+
+    assert!(result.contains("class=\"w-5 h-5 text-primary\"") == true);
+    assert!(result.contains("<circle") == true);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_with_multiple_options() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/simple.svg");
+
+    let result = cache_file
+        .svg(&[("class", "icon"), ("id", "my-icon"), ("data-tooltip", "Hello")], true)
+        .await
+        .unwrap();
+
+    assert!(result.contains("class=\"icon\"") == true);
+    assert!(result.contains("id=\"my-icon\"") == true);
+    assert!(result.contains("data-tooltip=\"Hello\"") == true);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_without_options_returns_original() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/simple.svg");
+
+    let result = cache_file.svg(&[], true).await.unwrap();
+
+    assert!(result.contains("<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"red\"/>") == true);
+    assert!(result.contains("viewBox=\"0 0 100 100\"") == true);
+}
+
+#[tokio::test(flavor = "multi_thread")]
 async fn svg_file_returns_url() {
     let files = support::test_files();
     let provider = cache_provider(&files).await;
@@ -73,6 +130,86 @@ async fn svg_file_returns_url() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+async fn svg_inline_false_returns_url() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/simple.svg");
+
+    let result = cache_file.svg(&[], false).await.unwrap();
+
+    assert_eq!(cache_file.svg_file().await.unwrap(), result);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_repo_returns_inline_content() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/svgrepo.svg");
+
+    let result = cache_file.svg(&[], true).await.unwrap();
+
+    assert!(result.contains("<svg") == true);
+    assert!(result.contains("viewBox=\"0 0 36 36\"") == true);
+    assert!(result.contains("fill=\"#F4900C\"") == true);
+    assert!(result.contains("fill=\"#E1E8ED\"") == true);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_repo_with_class_overrides_existing() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/svgrepo.svg");
+
+    let result = cache_file
+        .svg(&[("class", "w-5 h-5 text-primary-700")], true)
+        .await
+        .unwrap();
+
+    assert!(result.contains("class=\"w-5 h-5 text-primary-700\"") == true);
+    assert!(result.contains("iconify iconify--twemoji") == false);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_repo_with_options_preserves_existing_attributes() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/svgrepo.svg");
+
+    let result = cache_file.svg(&[("class", "custom")], true).await.unwrap();
+
+    assert!(result.contains("aria-hidden=\"true\"") == true);
+    assert!(result.contains("role=\"img\"") == true);
+    assert!(result.contains("preserveAspectRatio=\"xMidYMid meet\"") == true);
+    assert!(result.contains("<path") == true);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_repo_with_multiple_options_overrides_and_adds() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/svgrepo.svg");
+
+    let result = cache_file
+        .svg(
+            &[
+                ("class", "icon-small"),
+                ("width", "24px"),
+                ("height", "24px"),
+                ("aria-label", "Weather icon"),
+            ],
+            true,
+        )
+        .await
+        .unwrap();
+
+    assert!(result.contains("class=\"icon-small\"") == true);
+    assert!(result.contains("width=\"24px\"") == true);
+    assert!(result.contains("height=\"24px\"") == true);
+    assert!(result.contains("aria-label=\"Weather icon\"") == true);
+    assert!(result.contains("800px") == false);
+}
+
+#[tokio::test(flavor = "multi_thread")]
 async fn svg_repo_file_returns_url() {
     let files = support::test_files();
     let provider = cache_provider(&files).await;
@@ -82,6 +219,103 @@ async fn svg_repo_file_returns_url() {
 
     assert!(result.contains("/cache/svgrepo.svg") == true);
     assert!(result.contains("<svg") == false);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_with_empty_path_returns_empty() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("");
+
+    assert_eq!(cache_file.svg(&[], true).await.unwrap(), "");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_with_null_path_returns_empty() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider);
+
+    assert_eq!(cache_file.svg(&[], true).await.unwrap(), "");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_with_non_existent_file_returns_empty() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/does-not-exist.svg");
+
+    assert_eq!(cache_file.svg(&[], true).await.unwrap(), "");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_without_cache_path_throws() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = CacheFile::new(CacheFileOptions {
+        file_provider: provider.clone(),
+        cache_path: None,
+        cache_url: Some("/cache".to_string()),
+    })
+    .from("@blfs/simple.svg");
+
+    let refused = cache_file.svg(&[], true).await.unwrap_err();
+
+    assert_eq!(refused.name(), "RuntimeException");
+    assert_eq!(refused.message(), "cachePath is not configured.");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_without_cache_url_throws() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = CacheFile::new(CacheFileOptions {
+        file_provider: provider.clone(),
+        cache_path: Some(cache_dir(&files)),
+        cache_url: None,
+    })
+    .from("@blfs/simple.svg");
+
+    let refused = cache_file.svg(&[], true).await.unwrap_err();
+
+    assert_eq!(refused.name(), "RuntimeException");
+    assert_eq!(refused.message(), "cacheUrl is not configured.");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_caches_file_on_disk() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider).from("@blfs/simple.svg");
+
+    cache_file.svg(&[], true).await.unwrap();
+
+    assert!(std::fs::metadata(format!("{}/simple.svg", cache_dir(&files))).is_ok() == true);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn svg_uses_existing_cache() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+
+    create_cache_file(&files, &provider)
+        .from("@blfs/simple.svg")
+        .svg(&[], true)
+        .await
+        .unwrap();
+    std::fs::write(
+        format!("{}/simple.svg", cache_dir(&files)),
+        "<svg><text>cached</text></svg>",
+    )
+    .unwrap();
+
+    let result = create_cache_file(&files, &provider)
+        .from("@blfs/simple.svg")
+        .svg(&[], true)
+        .await
+        .unwrap();
+
+    assert!(result.contains("<text>cached</text>") == true);
 }
 
 #[cfg(feature = "image")]
@@ -112,6 +346,47 @@ async fn thumbnail_with_height_only_is_square() {
 
 // What the port rules and the Cest does not measure.
 
+/// Measured on `applySvgOptions()` of the PHP 8.5 with `['class' => 'icon', 'a b' => 'v']`: `<html/>` and
+/// `<svg><a></svg>` come back untouched, `<svg/>` throws `DOMException: Invalid Character Error`.
+#[tokio::test(flavor = "multi_thread")]
+async fn an_option_name_xml_does_not_take_is_refused_only_where_there_is_a_root_to_set_it_on() {
+    let files = support::test_files();
+    let provider = cache_provider(&files).await;
+    let cache_file = create_cache_file(&files, &provider);
+    let options = [("class", "icon"), ("a b", "v")];
+
+    for svg in ["<html/>", "<svg><a></svg>"] {
+        provider
+            .write("@blfs/untouched.svg", svg.as_bytes(), FileConfig::default())
+            .await
+            .unwrap();
+        std::fs::remove_file(format!("{}/untouched.svg", cache_dir(&files))).unwrap_or_default();
+
+        assert_eq!(
+            cache_file
+                .from("@blfs/untouched.svg")
+                .svg(&options, true)
+                .await
+                .unwrap(),
+            svg
+        );
+    }
+
+    provider
+        .write("@blfs/root.svg", b"<svg/>", FileConfig::default())
+        .await
+        .unwrap();
+
+    let refused = cache_file.from("@blfs/root.svg").svg(&options, true).await.unwrap_err();
+
+    assert_eq!(refused.name(), "DOMException");
+    assert_eq!(refused.message(), "Invalid Character Error");
+    assert_eq!(
+        cache_file.from("@blfs/root.svg").svg(&options, false).await.unwrap(),
+        "/cache/root.svg"
+    );
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn svg_file_writes_the_stored_svg_as_it_is_under_its_relative_path() {
     let files = support::test_files();
@@ -137,72 +412,6 @@ async fn svg_file_writes_the_stored_svg_as_it_is_under_its_relative_path() {
     assert_eq!(
         std::fs::read(format!("{}/icons/simple.svg", cache_dir(&files))).unwrap(),
         support::test_simple_svg()
-    );
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn svg_file_uses_the_file_the_cache_holds() {
-    let files = support::test_files();
-    let provider = cache_provider(&files).await;
-    let cached_path = format!("{}/simple.svg", cache_dir(&files));
-
-    create_cache_file(&files, &provider)
-        .from("@blfs/simple.svg")
-        .svg_file()
-        .await
-        .unwrap();
-    std::fs::write(&cached_path, "<svg><text>cached</text></svg>").unwrap();
-
-    let url = create_cache_file(&files, &provider)
-        .from("@blfs/simple.svg")
-        .svg_file()
-        .await
-        .unwrap();
-
-    assert_eq!(url, "/cache/simple.svg");
-    assert_eq!(std::fs::read(&cached_path).unwrap(), b"<svg><text>cached</text></svg>");
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn svg_file_is_empty_without_a_path_with_an_empty_path_for_a_missing_file() {
-    let files = support::test_files();
-    let provider = cache_provider(&files).await;
-    let cache_file = create_cache_file(&files, &provider);
-
-    assert_eq!(cache_file.svg_file().await.unwrap(), "");
-    assert_eq!(cache_file.from("").svg_file().await.unwrap(), "");
-    assert_eq!(
-        cache_file.from("@blfs/does-not-exist.svg").svg_file().await.unwrap(),
-        ""
-    );
-}
-
-#[tokio::test(flavor = "multi_thread")]
-async fn svg_file_is_refused_without_a_cache_path_or_a_cache_url() {
-    let files = support::test_files();
-    let provider = cache_provider(&files).await;
-    let without_path = CacheFile::new(CacheFileOptions {
-        file_provider: provider.clone(),
-        cache_path: None,
-        cache_url: Some("/cache".to_string()),
-    });
-    let without_url = CacheFile::new(CacheFileOptions {
-        file_provider: provider.clone(),
-        cache_path: Some(cache_dir(&files)),
-        cache_url: None,
-    });
-
-    let refused = without_path.from("@blfs/simple.svg").svg_file().await.unwrap_err();
-    assert_eq!(refused.name(), "RuntimeException");
-    assert_eq!(refused.message(), "cachePath is not configured.");
-
-    let refused = without_url.from("@blfs/simple.svg").svg_file().await.unwrap_err();
-    assert_eq!(refused.name(), "RuntimeException");
-    assert_eq!(refused.message(), "cacheUrl is not configured.");
-
-    assert_eq!(
-        without_path.from("@blfs/does-not-exist.svg").svg_file().await.unwrap(),
-        ""
     );
 }
 
