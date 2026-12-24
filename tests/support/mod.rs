@@ -276,6 +276,13 @@ pub fn svg_names_measurement() -> Value {
     serde_json::from_str(include_str!("php-svg-names.json")).expect("the measurement is a JSON")
 }
 
+/// The measurement taken on the file type icons of `CacheFile` of the PHP — PHP 8.5: `php-filetype-icons.json`, the
+/// length and the SHA-1 of the 31 files of `CacheFile::FILETYPE_ICONS_PATH` (`icons`), and the icon `extensionIcon()`
+/// gives for 9 extensions (`extensions`).
+pub fn filetype_icons_measurement() -> Value {
+    serde_json::from_str(include_str!("php-filetype-icons.json")).expect("the measurement is a JSON")
+}
+
 /// A content the measurement writes in hexadecimal.
 pub fn hex(written: &str) -> Vec<u8> {
     (0..written.len())

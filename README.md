@@ -71,7 +71,7 @@ A path without a known alias goes to the default filesystem (`@blfs`).
 | Paths | `normalize_path()`: a traversal out of the root and a control or unassigned character are refused |
 | Images | `FileProvider`: `scale()`, `cover()`, `pad()`, `crop()`, `rotate()`, `flip()`, `grayscale()`, `blur()`, `watermark()`, `quality()`, `format()` — see [Images](#images) |
 | Image driver | `ImageManagerFactory`, `ImageDriver`; `set_image_driver()`, `get_image_driver()`; the environment variable `FILESYSTEM_IMAGE_DRIVER` — feature `image`, a default one |
-| Derived files | `CacheFile`, `CacheFileOptions`: `from()`, the image methods, `webp()`, `png()`, `jpg()`, `thumbnail()`, `get_url()`, `svg()`, `svg_file()` — see [Derived files](#derived-files) |
+| Derived files | `CacheFile`, `CacheFileOptions`: `from()`, the image methods, `webp()`, `png()`, `jpg()`, `thumbnail()`, `get_url()`, `svg()`, `svg_file()`, `filetype_icon()` — see [Derived files](#derived-files) |
 | Errors | `FileProviderError`, under the names and with the messages of the PHP |
 
 ## S3
@@ -202,6 +202,13 @@ file that is there is served as it is.
 let preview = cache_file.from("@blfs/documents/report.pdf").thumbnail(Some(200), None).get_url().await?;
 ```
 
+The same icons are given without a cache folder, for a route that answers one itself — where the PHP reads the
+folder `CacheFile::FILETYPE_ICONS_PATH`:
+
+```rust
+let icon = CacheFile::filetype_icon("pdf"); // the PNG of `pdf`; the one of `file` for an extension without one
+```
+
 ### Inline SVG
 
 `svg()` gives the content of a stored SVG, to put in a page, with attributes set on its root — an existing attribute
@@ -231,6 +238,8 @@ empty name the error `ValueError`, as `DOMElement::setAttribute()` refuses them.
   argument of the constructor; the PHP picks the best of `vips`, `imagick` and `gd`, there is one driver here.
 - A `CacheFile` is built from a `CacheFileOptions`, and `from()` is called on the one the application built, where
   `CacheFile::from()` of the PHP is static; `__toString()` is `get_url()`, awaited.
+- The file type icons are in the build, not in a folder: `CacheFile::FILETYPE_ICONS_PATH` is
+  `CacheFile::filetype_icon(extension)`, the content of the icon.
 - A visibility is a `Visibility`, not a string: `"public".parse()` gives one, or the error of the PHP.
 - The MIME type of a file follows the rules below; they differ from the PHP on the texts libmagic names from their
   content.
@@ -310,6 +319,7 @@ Intervention Image 3.11 for the images:
 | `php-image.json` | 583 chains of image calls over twelve sources: the size, the format, twenty pixels, the place of a watermark, the images of a GIF, or the error |
 | `php-image-orientation.json` | the ten orientations an EXIF tells |
 | `php-cache-file.json` | 129 chains of `CacheFile` calls over 21 stored files: the URL, what is written in the cache folder, or the error |
+| `php-filetype-icons.json` | the 31 file type icons, by their length and their SHA-1, and the icon given for 9 extensions |
 | `php-svg.json` | 60 SVG and the options set on them, 19 of them refused by libxml: what `svg()` gives back, byte for byte |
 | `php-svg-names.json` | the names `DOMElement::setAttribute()` takes and refuses (libxml 2.9.13), the characters it writes in a value |
 

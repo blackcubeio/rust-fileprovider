@@ -76,6 +76,15 @@ impl CacheFile {
         }
     }
 
+    /// The icon of a file type, a PNG: the one of the extension, the generic one — `file` — when the extension has
+    /// none. The icons are the ones of the folder `CacheFile::FILETYPE_ICONS_PATH` of the PHP, held in the build:
+    /// the ones [`CacheFile::thumbnail`] gives for a file that is neither an image nor an SVG.
+    ///
+    /// The extension is told as the icons are named: in lower case, without a dot.
+    pub fn filetype_icon(extension: &str) -> &'static [u8] {
+        extension_icon(extension)
+    }
+
     /// A clone for a stored file, nothing stacked on it.
     pub fn from(&self, path: &str) -> CacheFile {
         let mut clone = self.clone();
@@ -353,7 +362,7 @@ impl CacheFile {
 
             Ok(Some(thumbnail))
         } else {
-            Ok(extension_icon(&extension).map(<[u8]>::to_vec))
+            Ok(Some(extension_icon(&extension).to_vec()))
         }
     }
 
