@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Images: a provider carries an image stack — `scale()`, `cover()`, `pad()`, `crop()`, `rotate()`, `flip()`,
+  `grayscale()`, `blur()`, `watermark()`, `quality()`, `format()` — applied to the images it reads and writes, bytes
+  and streams. Each method gives a clone; the provider it is called on is left as it was.
+- Image driver: `ImageManagerFactory` and `ImageDriver`, with the feature `image`, a default one — JPEG, PNG, GIF
+  (animated ones included) and WebP read and written in Rust alone, rendered as the GD driver of Intervention Image 3
+  renders them. The driver is told by the environment variable `FILESYSTEM_IMAGE_DRIVER` (`image` by default) or by
+  `FileProvider::set_image_driver()`. A WebP is always written without loss; `bmp`, `avif`, `tiff` and `tif` are not
+  written.
+- Derived files: `CacheFile` and `CacheFileOptions` — the URL of a file derived from a stored one, written once in a
+  cache folder under the name the PHP gives it; `thumbnail()`, the preview of any file, with the 31 file type icons of
+  the PHP; `svg()` and `svg_file()`, the content of an SVG to put inline in a page, attributes set on its root as
+  libxml writes them, and its URL.
+- Errors: `InvalidArgumentException`, `DecoderException`, `GeometryException`, `DivisionByZeroError`, `ValueError`,
+  `TypeError`, `NotSupportedException`, `EncoderException` and `DOMException` join `FileProviderError`, with the
+  `RuntimeException` of a `CacheFile` told no folder or no URL.
+- New dependencies: `blackcube-php-compat`, `md-5`, `sha1`, `xmlparser`, and `image` with the feature `image`.
+- Tested against what the PHP measured in `tests/support`: 583 chains of image calls, the ten EXIF orientations, 129
+  chains of `CacheFile` calls, 60 SVG with their options and the names of attributes libxml takes.
+
 ## [1.0.1] - 2026-12-23
 
 - docs.rs builds the documentation with every feature: `S3Filesystem` and `S3FilesystemOptions` are documented there.
