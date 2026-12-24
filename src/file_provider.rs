@@ -2,14 +2,22 @@
 //! prefix (`@blfs/contents/12/photo.jpg`, `@bltmp/upload.jpg`) and the operation goes to the filesystem that serves
 //! it; a path without a known alias goes to the default filesystem. A move or a copy from one filesystem to another
 //! goes through a stream.
+//!
+//! A provider also carries an image stack: `scale()`, `cover()`, `pad()`, `watermark()`, `crop()`, `rotate()`,
+//! `flip()`, `grayscale()`, `blur()`, `quality()` and `format()` each give a clone of the provider with one more
+//! thing to do to the images it reads and writes. A content that is not an image goes through untouched.
 
+use std::io::Cursor;
 use std::sync::Arc;
 
-use tokio::io::AsyncRead;
+use tokio::io::{AsyncRead, AsyncReadExt};
 
 use crate::error::FileProviderError;
 use crate::filesystem::{FileConfig, FileStream, Filesystem, FilesystemFuture, ListEntry, Visibility};
+use crate::image_manager_factory::{ImageDriver, ImageManagerFactory};
+use crate::image_processor::{ImageStack, Processor, detect_mime_type_from_path};
 use crate::local_filesystem::LocalFilesystem;
+use crate::mime_type::content_mime_type;
 #[cfg(feature = "s3")]
 use crate::s3_filesystem::{S3Filesystem, S3FilesystemOptions};
 
@@ -49,23 +57,35 @@ impl Default for FileProviderOptions {
 /// Manages multiple filesystems with alias prefixes (`@bltmp`, `@blfs`, etc.) and routes the operations of
 /// [`Filesystem`] to the appropriate filesystem based on the path prefix. A clone shares the filesystems of its
 /// original.
+///
+/// The image methods (`scale`, `cover`, `pad`, `watermark`, `crop`, `rotate`, `flip`, `grayscale`, `blur`,
+/// `quality`, `format`) each return a clone that applies one more operation to the images it reads and writes, in
+/// the order they were asked; the provider they are called on is left as it was.
 #[derive(Clone)]
 pub struct FileProvider {
     /// The filesystems by alias, in their order of registration.
     filesystems: Vec<(String, Arc<dyn Filesystem>)>,
     default_alias: String,
     temp_alias: String,
+    /// The driver that renders the images; without one, every content goes through untouched.
+    image_driver: Option<ImageDriver>,
+    /// What this provider does to the images it reads and writes.
+    stack: ImageStack,
 }
 
 impl FileProvider {
     pub const ALIAS_TMP: &'static str = "@bltmp";
     pub const ALIAS_FS: &'static str = "@blfs";
 
+    /// The image driver is the one the environment variable `FILESYSTEM_IMAGE_DRIVER` tells, `image` without it;
+    /// a name that is not known, or a driver this build does not hold, is refused.
     pub fn new(options: FileProviderOptions) -> Result<FileProvider, FileProviderError> {
         let mut provider = FileProvider {
             filesystems: Vec::new(),
             default_alias: options.default_alias,
             temp_alias: options.temp_alias,
+            image_driver: ImageManagerFactory::create(None)?,
+            stack: ImageStack::default(),
         };
 
         for (alias, config) in options.filesystems {
@@ -152,6 +172,132 @@ impl FileProvider {
         path.starts_with(&format!("{}/", self.temp_alias))
     }
 
+    /// Tell the image driver by its name — the `$imageDriver` of the constructor of the PHP; without a name, the
+    /// one the environment tells. A name that is not known, or a driver this build does not hold, is refused.
+    pub fn set_image_driver(&mut self, driver: Option<&str>) -> Result<&mut FileProvider, FileProviderError> {
+        self.image_driver = ImageManagerFactory::create(driver)?;
+
+        Ok(self)
+    }
+
+    /// The driver that renders the images, `None` when the build holds none.
+    pub fn get_image_driver(&self) -> Option<ImageDriver> {
+        self.image_driver
+    }
+
+    /// Scale the image to a width, to a height, or inside both, its proportions kept. In the PHP, `$height` is
+    /// `null` by default.
+    pub fn scale(&self, width: Option<u32>, height: Option<u32>) -> FileProvider {
+        self.with_processor(Processor::Scale { width, height })
+    }
+
+    /// Fill a width and a height with the image: scaled, then cropped at its center.
+    pub fn cover(&self, width: u32, height: u32) -> FileProvider {
+        self.with_processor(Processor::Cover { width, height })
+    }
+
+    /// Fit the whole image inside a width and a height, at their center, on a background: a colour in hexadecimal
+    /// (`#rgb`, `#rrggbb`, with an alpha or not), `rgb()`, `rgba()`, an HTML name or `transparent`. In the PHP,
+    /// `$background` is `'#000000'` by default.
+    pub fn pad(&self, width: u32, height: u32, background: &str) -> FileProvider {
+        self.with_processor(Processor::Pad {
+            width,
+            height,
+            background: background.to_string(),
+        })
+    }
+
+    /// Lay an image over the image: `image` is the path of a file of the local disk, `position` a named position
+    /// (`top-left`, `top`, `top-right`, `left`, `center`, `right`, `bottom-left`, `bottom`, `bottom-right`),
+    /// `padding` its distance in pixels to the edges the position names. In the PHP, `$position` is
+    /// `'bottom-right'` and `$padding` is `10` by default.
+    pub fn watermark(&self, image: &str, position: &str, padding: i64) -> FileProvider {
+        self.with_processor(Processor::Watermark {
+            image: image.to_string(),
+            position: position.to_string(),
+            padding,
+        })
+    }
+
+    /// Cut a width and a height out of the image from the offset `(x, y)`; without `x`, the same as
+    /// [`FileProvider::cover`]. In the PHP, `$x` and `$y` are `null` by default.
+    pub fn crop(&self, width: u32, height: u32, x: Option<i64>, y: Option<i64>) -> FileProvider {
+        self.with_processor(Processor::Crop { width, height, x, y })
+    }
+
+    /// Turn the image counter-clockwise by an angle in degrees.
+    pub fn rotate(&self, angle: f64) -> FileProvider {
+        self.with_processor(Processor::Rotate { angle })
+    }
+
+    /// Mirror the image: `horizontal` swaps its left and its right, any other direction its top and its bottom. In
+    /// the PHP, `$direction` is `'horizontal'` by default.
+    pub fn flip(&self, direction: &str) -> FileProvider {
+        self.with_processor(Processor::Flip {
+            direction: direction.to_string(),
+        })
+    }
+
+    /// The quality the image is encoded at; the first one told is the one kept. `90` when none is told.
+    pub fn quality(&self, quality: i64) -> FileProvider {
+        let mut clone = self.clone();
+
+        clone.stack.quality.get_or_insert(quality);
+
+        clone
+    }
+
+    /// The format the image is encoded in (`jpg`, `png`, `gif`, `webp`); the first one told is the one kept. The
+    /// format of the source when none is told, JPEG for a format that is not known.
+    pub fn format(&self, format: &str) -> FileProvider {
+        let mut clone = self.clone();
+
+        clone.stack.format.get_or_insert_with(|| format.to_string());
+
+        clone
+    }
+
+    /// Turn the image to shades of gray.
+    pub fn grayscale(&self) -> FileProvider {
+        self.with_processor(Processor::Grayscale)
+    }
+
+    /// Blur the image, `amount` times. In the PHP, `$amount` is `5` by default.
+    pub fn blur(&self, amount: i64) -> FileProvider {
+        self.with_processor(Processor::Blur { amount })
+    }
+
+    /// A clone of the provider with one more operation on its stack.
+    fn with_processor(&self, processor: Processor) -> FileProvider {
+        let mut clone = self.clone();
+
+        clone.stack.processors.push(processor);
+
+        clone
+    }
+
+    /// `applyProcessors()`: the content once the stack is applied to it, the content itself when it is not an
+    /// image the driver reads. The rendering leaves the asynchronous threads.
+    async fn apply_processors(&self, contents: Vec<u8>, mime_type: &str) -> Result<Vec<u8>, FileProviderError> {
+        match self.image_driver {
+            Some(driver) if self.stack.is_processable(driver, mime_type) == true => {
+                let stack = self.stack.clone();
+                let mime_type = mime_type.to_string();
+
+                tokio::task::spawn_blocking(move || stack.apply(driver, contents, &mime_type))
+                    .await
+                    .map_err(|error| FileProviderError::encoder(&error.to_string()))?
+            }
+            _ => Ok(contents),
+        }
+    }
+
+    /// Whether the stack is to be applied to a content of this MIME type.
+    fn is_processable(&self, mime_type: &str) -> bool {
+        self.image_driver
+            .is_some_and(|driver| self.stack.is_processable(driver, mime_type))
+    }
+
     /// Get the filesystem and relative path for a given path.
     fn find_path_filesystem(&self, path: &str) -> Result<(Arc<dyn Filesystem>, String), FileProviderError> {
         if self.filesystems.is_empty() == true {
@@ -189,30 +335,68 @@ impl Filesystem for FileProvider {
         })
     }
 
+    /// The content of a file; an image comes out as the stack of the provider renders it, its MIME type the one
+    /// its filesystem tells.
     fn read<'a>(&'a self, path: &'a str) -> FilesystemFuture<'a, Vec<u8>> {
         Box::pin(async move {
             let (filesystem, relative_path) = self.find_path_filesystem(path)?;
+            let contents = filesystem.read(&relative_path).await?;
 
-            filesystem.read(&relative_path).await
+            if self.stack.has_processing() == true {
+                let mime_type = filesystem.mime_type(&relative_path).await?;
+
+                self.apply_processors(contents, &mime_type).await
+            } else {
+                Ok(contents)
+            }
         })
     }
 
+    /// The content of a file as a stream; an image is read whole, rendered, and comes out as a stream of the
+    /// result.
     fn read_stream<'a>(&'a self, path: &'a str) -> FilesystemFuture<'a, FileStream> {
         Box::pin(async move {
             let (filesystem, relative_path) = self.find_path_filesystem(path)?;
+            let mut stream = filesystem.read_stream(&relative_path).await?;
 
-            filesystem.read_stream(&relative_path).await
+            if self.stack.has_processing() == true {
+                let mime_type = filesystem.mime_type(&relative_path).await?;
+
+                if self.is_processable(&mime_type) == true {
+                    let mut contents = Vec::new();
+
+                    stream
+                        .read_to_end(&mut contents)
+                        .await
+                        .map_err(|error| FileProviderError::unable_to_read_file(path, &error.to_string()))?;
+                    stream = Box::pin(Cursor::new(self.apply_processors(contents, &mime_type).await?));
+                }
+            }
+
+            Ok(stream)
         })
     }
 
+    /// Write a content; an image is rendered by the stack of the provider first, its MIME type the one its
+    /// content tells, the one of its extension when the content tells none.
     fn write<'a>(&'a self, path: &'a str, contents: &'a [u8], config: FileConfig) -> FilesystemFuture<'a, ()> {
         Box::pin(async move {
-            let (filesystem, relative_path) = self.find_path_filesystem(path)?;
+            if self.stack.has_processing() == true {
+                let mime_type = content_mime_type(contents).unwrap_or_else(|| detect_mime_type_from_path(path));
+                let processed = self.apply_processors(contents.to_vec(), mime_type).await?;
+                let (filesystem, relative_path) = self.find_path_filesystem(path)?;
 
-            filesystem.write(&relative_path, contents, config).await
+                filesystem.write(&relative_path, &processed, config).await
+            } else {
+                let (filesystem, relative_path) = self.find_path_filesystem(path)?;
+
+                filesystem.write(&relative_path, contents, config).await
+            }
         })
     }
 
+    /// Write a stream; an image — by the extension of its path — is read whole and rendered by the stack of the
+    /// provider first.
     fn write_stream<'a>(
         &'a self,
         path: &'a str,
@@ -220,9 +404,25 @@ impl Filesystem for FileProvider {
         config: FileConfig,
     ) -> FilesystemFuture<'a, ()> {
         Box::pin(async move {
-            let (filesystem, relative_path) = self.find_path_filesystem(path)?;
+            let mime_type = detect_mime_type_from_path(path);
 
-            filesystem.write_stream(&relative_path, stream, config).await
+            if self.is_processable(mime_type) == true {
+                let mut contents = Vec::new();
+
+                stream
+                    .read_to_end(&mut contents)
+                    .await
+                    .map_err(|error| FileProviderError::unable_to_write_file(path, &error.to_string()))?;
+
+                let mut processed = Cursor::new(self.apply_processors(contents, mime_type).await?);
+                let (filesystem, relative_path) = self.find_path_filesystem(path)?;
+
+                filesystem.write_stream(&relative_path, &mut processed, config).await
+            } else {
+                let (filesystem, relative_path) = self.find_path_filesystem(path)?;
+
+                filesystem.write_stream(&relative_path, stream, config).await
+            }
         })
     }
 
