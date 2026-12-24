@@ -5,8 +5,10 @@
 
 use std::fmt;
 
-/// Why the file provider refuses.
+/// Why the file provider refuses. The list grows with what the provider learns to do: a `match` on it keeps an arm
+/// for the errors to come, and [`FileProviderError::name`] tells any of them.
 #[derive(Debug, Clone, PartialEq)]
+#[non_exhaustive]
 pub enum FileProviderError {
     /// No filesystem is registered under the alias — `UnknownFilesystemException`.
     UnknownFilesystem(String),

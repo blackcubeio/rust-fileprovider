@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
+- **To check when upgrading**: `FileProviderError` is now `#[non_exhaustive]`, and nine errors join it (below). A
+  `match` that names every error and has no `_` arm no longer compiles: add the arm. From here on, a new error does
+  not break such a `match` again.
 - Images: a provider carries an image stack — `scale()`, `cover()`, `pad()`, `crop()`, `rotate()`, `flip()`,
   `grayscale()`, `blur()`, `watermark()`, `quality()`, `format()` — applied to the images it reads and writes, bytes
   and streams. Each method gives a clone; the provider it is called on is left as it was.
