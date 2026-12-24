@@ -27,9 +27,14 @@ s3 = ["dep:aws-sdk-s3"]
 
 [dependencies]
 aws-sdk-s3 = { version = "1", optional = true }
+# Un angle écrit comme le PHP l'écrit dans le nom d'un fichier dérivé (`CacheFile`).
+blackcube-php-compat = "1.1"
 image = { version = "0.25", optional = true, default-features = false, features = ["gif", "jpeg", "png", "webp"] }
 # Le type d'un fichier lu dans ses premiers octets, là où le PHP interroge libmagic.
 infer = "0.22"
+# `md5()` et `sha1()` du PHP : l'empreinte d'un watermark et celle du nom d'un fichier dérivé (`CacheFile`).
+md-5 = "0.11"
+sha1 = "0.11"
 tokio = { version = "1", features = ["fs", "io-util", "rt"] }
 
 [dev-dependencies]

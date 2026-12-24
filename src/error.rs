@@ -10,7 +10,8 @@ use std::fmt;
 pub enum FileProviderError {
     /// No filesystem is registered under the alias — `UnknownFilesystemException`.
     UnknownFilesystem(String),
-    /// No filesystem is registered at all — the `RuntimeException` of `FileProvider::findPathFilesystem()`.
+    /// No filesystem is registered at all — the `RuntimeException` of `FileProvider::findPathFilesystem()` —, or a
+    /// `CacheFile` is told no folder or no URL — the one of `CacheFile::cacheFile()`.
     Runtime(String),
     /// A path holds a character that is not to be in a path — `CorruptedPathDetected`.
     CorruptedPathDetected(String),
@@ -77,6 +78,17 @@ impl FileProviderError {
     /// `@blackcube/fileprovider` leaves it out.
     pub fn no_filesystems() -> FileProviderError {
         FileProviderError::Runtime("No filesystems configured.".to_string())
+    }
+
+    /// `CacheFile` is told no folder to write in. As for [`FileProviderError::no_filesystems`], the PHP goes on with
+    /// where its configuration is set: left out.
+    pub fn cache_path_not_configured() -> FileProviderError {
+        FileProviderError::Runtime("cachePath is not configured.".to_string())
+    }
+
+    /// `CacheFile` is told no URL its folder is served at.
+    pub fn cache_url_not_configured() -> FileProviderError {
+        FileProviderError::Runtime("cacheUrl is not configured.".to_string())
     }
 
     /// A character that is not to be in a path.

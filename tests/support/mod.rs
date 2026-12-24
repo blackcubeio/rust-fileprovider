@@ -256,6 +256,12 @@ pub fn image_orientation_measurement() -> Value {
     serde_json::from_str(include_str!("php-image-orientation.json")).expect("the measurement is a JSON")
 }
 
+/// The measurement taken on `CacheFile` of the PHP — PHP 8.5, GD 2.3.3: `php-cache-file.json`, the URL it gives
+/// and what it writes in its cache folder for 129 chains of calls over 21 stored files, one case a line.
+pub fn cache_file_measurement() -> Value {
+    serde_json::from_str(include_str!("php-cache-file.json")).expect("the measurement is a JSON")
+}
+
 /// A content the measurement writes in hexadecimal.
 pub fn hex(written: &str) -> Vec<u8> {
     (0..written.len())
@@ -299,4 +305,14 @@ pub fn bin2hex(bytes: &[u8]) -> String {
 /// The image of the tests of the PHP, 200x150.
 pub fn test_image() -> Vec<u8> {
     include_bytes!("../data/test-image.jpg").to_vec()
+}
+
+/// The SVG of the tests of the PHP: a red circle.
+pub fn test_simple_svg() -> Vec<u8> {
+    include_bytes!("../data/test-simple.svg").to_vec()
+}
+
+/// The SVG of the tests of the PHP that comes from a library of icons, its root loaded with attributes.
+pub fn test_svgrepo_svg() -> Vec<u8> {
+    include_bytes!("../data/test-svgrepo.svg").to_vec()
 }

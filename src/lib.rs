@@ -13,13 +13,18 @@
 //!   - [`ImageManagerFactory`] and [`ImageDriver`], the driver that renders the images, told by the environment
 //!     variable `FILESYSTEM_IMAGE_DRIVER`: `image` by default, JPEG, PNG, GIF and WebP in Rust alone, rendered as
 //!     the GD driver of the PHP renders them — with the feature `image`, a default one;
+//!   - [`CacheFile`], the URL of a file derived from a stored one — an image scaled, covered, turned…, the thumbnail
+//!     of any file —, written once in a cache folder under the name the PHP gives it; [`CacheFileOptions`], what it
+//!     is built from;
 //!   - [`normalize_path`], the path as a filesystem takes it;
 //!   - [`FileProviderError`], what is refused, under the names and with the messages of the PHP.
 
+mod cache_file;
 mod error;
 mod extension_mime_types;
 mod file_provider;
 mod filesystem;
+mod filetype_icons;
 #[cfg(feature = "image")]
 mod gd_image;
 #[cfg(feature = "image")]
@@ -39,6 +44,7 @@ mod path;
 #[cfg(feature = "s3")]
 mod s3_filesystem;
 
+pub use cache_file::{CacheFile, CacheFileOptions};
 pub use error::FileProviderError;
 pub use file_provider::{FileProvider, FileProviderOptions, FilesystemConfig};
 pub use filesystem::{EntryType, FileConfig, FileStream, Filesystem, FilesystemFuture, ListEntry, Visibility};
