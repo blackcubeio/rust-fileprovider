@@ -14,8 +14,9 @@
 //!     variable `FILESYSTEM_IMAGE_DRIVER`: `image` by default, JPEG, PNG, GIF and WebP in Rust alone, rendered as
 //!     the GD driver of the PHP renders them — with the feature `image`, a default one;
 //!   - [`CacheFile`], the URL of a file derived from a stored one — an image scaled, covered, turned…, the thumbnail
-//!     of any file —, written once in a cache folder under the name the PHP gives it; [`CacheFileOptions`], what it
-//!     is built from;
+//!     of any file —, written once in a cache folder under the name the PHP gives it, and the content of an SVG to
+//!     put inline in a page, attributes set on its root as libxml writes them; [`CacheFileOptions`], what it is
+//!     built from;
 //!   - [`normalize_path`], the path as a filesystem takes it;
 //!   - [`FileProviderError`], what is refused, under the names and with the messages of the PHP.
 
@@ -43,6 +44,8 @@ mod other_characters;
 mod path;
 #[cfg(feature = "s3")]
 mod s3_filesystem;
+mod svg_serializer;
+mod xml_name_characters;
 
 pub use cache_file::{CacheFile, CacheFileOptions};
 pub use error::FileProviderError;
