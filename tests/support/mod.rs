@@ -245,6 +245,17 @@ pub fn s3_measurement() -> Value {
     serde_json::from_str(include_str!("php-flysystem-aws-s3.json")).expect("the measurement is a JSON")
 }
 
+/// The measurement taken on the image stack of the PHP — PHP 8.5, GD 2.3.3, Intervention Image 3.11:
+/// `php-image.json`, its sources and its marks in hexadecimal, one case a line.
+pub fn image_measurement() -> Value {
+    serde_json::from_str(include_str!("php-image.json")).expect("the measurement is a JSON")
+}
+
+/// The measurement taken on the same PHP of a JPEG read under each EXIF orientation: `php-image-orientation.json`.
+pub fn image_orientation_measurement() -> Value {
+    serde_json::from_str(include_str!("php-image-orientation.json")).expect("the measurement is a JSON")
+}
+
 /// A content the measurement writes in hexadecimal.
 pub fn hex(written: &str) -> Vec<u8> {
     (0..written.len())
