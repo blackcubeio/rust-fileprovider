@@ -90,6 +90,12 @@ async fn derived_files() -> Result<(), FileProviderError> {
     assert!(preview.starts_with("/assets/documents/report-") == true);
     assert!(preview.ends_with(".png") == true);
 
+    let icon = CacheFile::filetype_icon("pdf");
+    let cached = format!("{}{}", files.path(Some("assets")), &preview["/assets".len()..]);
+    assert!(icon.starts_with(b"\x89PNG\r\n\x1a\n") == true);
+    assert_eq!(std::fs::read(cached).unwrap(), icon);
+    assert_eq!(CacheFile::filetype_icon("unknown"), CacheFile::filetype_icon("file"));
+
     Ok(())
 }
 

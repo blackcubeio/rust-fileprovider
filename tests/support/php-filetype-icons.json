@@ -1,0 +1,167 @@
+{
+    "php": "8.5.11",
+    "icons": {
+        "ai.png": {
+            "length": 3216,
+            "sha1": "9595198c25289df82b1cab209ac60ba796cd647b"
+        },
+        "avi.png": {
+            "length": 2407,
+            "sha1": "bf16b734276f74ce8f7330b11aaffbf13c61c4ed"
+        },
+        "css.png": {
+            "length": 3772,
+            "sha1": "33e4b9045fc4d6895349e27b5ebef5d99e94ecd3"
+        },
+        "csv.png": {
+            "length": 2999,
+            "sha1": "cc2e71d881923019ff3f5c7b4a81dd5877cc375c"
+        },
+        "dbf.png": {
+            "length": 2438,
+            "sha1": "3ff8ad20d183ebd5bfc9fa55472efde884648671"
+        },
+        "doc.png": {
+            "length": 3763,
+            "sha1": "4288c15b7c79074f5ec903da8f701146fbb04449"
+        },
+        "docx.png": {
+            "length": 3763,
+            "sha1": "4288c15b7c79074f5ec903da8f701146fbb04449"
+        },
+        "dot.png": {
+            "length": 1671,
+            "sha1": "53d4461065b3c6be9cd00a01de5745d9ab59df77"
+        },
+        "dwg.png": {
+            "length": 3174,
+            "sha1": "9db26e9ec24a9ee3376a596304f2efcc1b9b7a74"
+        },
+        "exe.png": {
+            "length": 3272,
+            "sha1": "4843d84137cf71e9d9e46d786f483049843cf195"
+        },
+        "file.png": {
+            "length": 2881,
+            "sha1": "166a0762dc07cdf4ae39df762aeaa0850bfd5807"
+        },
+        "fla.png": {
+            "length": 3584,
+            "sha1": "fa6eee344a3a3b248f93e4ad44dd5c464c5d1c15"
+        },
+        "html.png": {
+            "length": 2551,
+            "sha1": "88719e9413bd87bc92b05363745771643b7d9d18"
+        },
+        "iso.png": {
+            "length": 4077,
+            "sha1": "8fce8ab8c438b976c5c1d1f39de982e572971d52"
+        },
+        "jpg.png": {
+            "length": 3676,
+            "sha1": "f5fa4df5f03c2ac4361b83de6270a5be279f61ee"
+        },
+        "js.png": {
+            "length": 3131,
+            "sha1": "900e93714e68cd4b4dc3f20dcffee8e8af63d5a2"
+        },
+        "json.png": {
+            "length": 4315,
+            "sha1": "50c7207e866bbd937c16b363bbabc2e7aa4c063e"
+        },
+        "mp3.png": {
+            "length": 4080,
+            "sha1": "5cdef16fc97ddf7f398ba93645f75e560446724e"
+        },
+        "mp4.png": {
+            "length": 4800,
+            "sha1": "b4e009bae27d54a03d287bd3765fdcd9391c7434"
+        },
+        "pdf.png": {
+            "length": 3879,
+            "sha1": "5c0a3e9fea854f631890284ca0fbbbf75995c018"
+        },
+        "png.png": {
+            "length": 3888,
+            "sha1": "ccac1364c085225827197b4664af5f96c4c177d9"
+        },
+        "ppt.png": {
+            "length": 2246,
+            "sha1": "c429f2ed8e0200259b0833b57b0daf5332327061"
+        },
+        "pptx.png": {
+            "length": 2246,
+            "sha1": "c429f2ed8e0200259b0833b57b0daf5332327061"
+        },
+        "psd.png": {
+            "length": 4089,
+            "sha1": "b78626a8ea164661d776a541f8f5f73ced8bb92f"
+        },
+        "rtf.png": {
+            "length": 2697,
+            "sha1": "3d478019fa0c2406a1fcc7ce017391cba891b4e8"
+        },
+        "svg.png": {
+            "length": 3981,
+            "sha1": "158db1fb371bdba677232353784d35b4284b390c"
+        },
+        "txt.png": {
+            "length": 2881,
+            "sha1": "166a0762dc07cdf4ae39df762aeaa0850bfd5807"
+        },
+        "xls.png": {
+            "length": 2733,
+            "sha1": "8b16b80e9c0ed1aec32119f2f32a296e0037a09f"
+        },
+        "xlsx.png": {
+            "length": 2733,
+            "sha1": "8b16b80e9c0ed1aec32119f2f32a296e0037a09f"
+        },
+        "xml.png": {
+            "length": 3417,
+            "sha1": "31d6befbbc234ee8daaae41b15eac28b0e89b9af"
+        },
+        "zip.png": {
+            "length": 2606,
+            "sha1": "911bac86a4223bfd99dfe900e15320d18c112b4d"
+        }
+    },
+    "extensions": [
+        {
+            "extension": "pdf",
+            "icon": "pdf.png"
+        },
+        {
+            "extension": "txt",
+            "icon": "txt.png"
+        },
+        {
+            "extension": "file",
+            "icon": "file.png"
+        },
+        {
+            "extension": "nope",
+            "icon": "file.png"
+        },
+        {
+            "extension": "",
+            "icon": "file.png"
+        },
+        {
+            "extension": "tar.gz",
+            "icon": "file.png"
+        },
+        {
+            "extension": "pdf.png",
+            "icon": "file.png"
+        },
+        {
+            "extension": ".pdf",
+            "icon": "file.png"
+        },
+        {
+            "extension": "p df",
+            "icon": "file.png"
+        }
+    ]
+}

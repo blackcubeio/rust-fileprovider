@@ -1,8 +1,8 @@
 //! The file type icons — the folder `resources/filetypes` of `blackcube/fileprovider`, one `<extension>.png` per
 //! known type, held in the build where the PHP reads them on its disk. Sorted by extension.
 
-/// The icon of the files whose extension has none.
-pub(crate) const DEFAULT_ICON: &str = "file";
+/// The icon of the files whose extension has none: `file.png`.
+const DEFAULT_ICON: &[u8] = include_bytes!("resources/filetypes/file.png");
 
 pub(crate) const FILETYPE_ICONS: [(&str, &[u8]); 31] = [
     ("ai", include_bytes!("resources/filetypes/ai.png")),
@@ -15,7 +15,7 @@ pub(crate) const FILETYPE_ICONS: [(&str, &[u8]); 31] = [
     ("dot", include_bytes!("resources/filetypes/dot.png")),
     ("dwg", include_bytes!("resources/filetypes/dwg.png")),
     ("exe", include_bytes!("resources/filetypes/exe.png")),
-    ("file", include_bytes!("resources/filetypes/file.png")),
+    ("file", DEFAULT_ICON),
     ("fla", include_bytes!("resources/filetypes/fla.png")),
     ("html", include_bytes!("resources/filetypes/html.png")),
     ("iso", include_bytes!("resources/filetypes/iso.png")),
@@ -39,13 +39,10 @@ pub(crate) const FILETYPE_ICONS: [(&str, &[u8]); 31] = [
 ];
 
 /// The icon of an extension, the generic one when the extension has none — `CacheFile::extensionIcon()`.
-pub(crate) fn extension_icon(extension: &str) -> Option<&'static [u8]> {
-    let icon = |name: &str| {
-        FILETYPE_ICONS
-            .iter()
-            .find(|(known, _)| *known == name)
-            .map(|(_, content)| *content)
-    };
-
-    icon(extension).or_else(|| icon(DEFAULT_ICON))
+pub(crate) fn extension_icon(extension: &str) -> &'static [u8] {
+    FILETYPE_ICONS
+        .iter()
+        .find(|(known, _)| *known == extension)
+        .map(|(_, content)| *content)
+        .unwrap_or(DEFAULT_ICON)
 }
