@@ -7,6 +7,10 @@ URL of a derived file, written once in a cache folder. The Rust port of `blackcu
 same operations, the same errors under the same names, the same names of cached files — each part measured against
 its PHP twin. Asynchronous, on tokio.
 
+Documentation: [docs/](https://github.com/blackcubeio/rust-fileprovider/blob/main/docs/index.md) for developers,
+[llm-doc/](https://github.com/blackcubeio/rust-fileprovider/blob/main/llm-doc/index.md) for LLMs — both shipped in the
+crate as well.
+
 ## Installation
 
 ```toml
@@ -68,7 +72,7 @@ A path without a known alias goes to the default filesystem (`@blfs`).
 | Local disk | `LocalFilesystem`, under a root folder (Unix): public `0644` / `0755`, private `0600` / `0700` |
 | S3 | `S3Filesystem`, under a prefix of a bucket of an S3 or of an S3-compatible store (MinIO); `S3FilesystemOptions` — feature `s3` |
 | Listing | `ListEntry`, `EntryType`: the path, the size, the date and the visibility of each entry |
-| Paths | `normalize_path()`: a traversal out of the root and a control or unassigned character are refused |
+| Paths | `normalize_path()`: a traversal out of the root and a control, format, private use or unassigned character are refused |
 | Images | `FileProvider`: `scale()`, `cover()`, `pad()`, `crop()`, `rotate()`, `flip()`, `grayscale()`, `blur()`, `watermark()`, `quality()`, `format()` — see [Images](#images) |
 | Image driver | `ImageManagerFactory`, `ImageDriver`; `set_image_driver()`, `get_image_driver()`; the environment variable `FILESYSTEM_IMAGE_DRIVER` — feature `image`, a default one |
 | Derived files | `CacheFile`, `CacheFileOptions`: `from()`, the image methods, `webp()`, `png()`, `jpg()`, `thumbnail()`, `get_url()`, `svg()`, `svg_file()`, `filetype_icon()` — see [Derived files](#derived-files) |
@@ -194,7 +198,8 @@ file that is there is served as it is.
 
 `thumbnail(width, height)` is a preview of any file — one size alone makes it square:
 
-- an image (`png`, `jpg`, `jpeg`, `gif`, `webp`, `avif`): `cover()` at that size;
+- an image (`png`, `jpg`, `jpeg`, `gif`, `webp`): `cover()` at that size; an `avif` as it is stored, the image driver
+  does not read it;
 - an SVG: the file as it is;
 - any other file: the icon of its extension, a PNG the crate carries (31 of them), `file` for an extension without one.
 
