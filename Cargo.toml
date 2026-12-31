@@ -1,6 +1,6 @@
 [package]
 name = "blackcube-fileprovider"
-version = "1.2.0"
+version = "1.2.1"
 edition = "2024"
 rust-version = "1.99"
 description = "Blackcube FileProvider: several filesystems under aliases, one API to read, write, move and copy from one to another, images rendered on the way, derived files cached. Port of blackcube/fileprovider."
@@ -11,7 +11,7 @@ repository = "https://github.com/blackcubeio/rust-fileprovider"
 readme = "README.md"
 keywords = ["filesystem", "storage", "flysystem", "files", "tokio"]
 categories = ["filesystem", "asynchronous"]
-include = ["src/**", "tests/*.rs", "tests/support/**", "tests/data/**", "README.md", "CHANGELOG.md", "LICENSE.md"]
+include = ["src/**", "tests/*.rs", "tests/support/**", "tests/data/**", "docs/**", "llm-doc/**", "README.md", "CHANGELOG.md", "LICENSE.md"]
 
 [package.metadata.docs.rs]
 # docs.rs ne construit que les features par défaut : sans cela le système de fichiers S3 n'y est pas documenté.
