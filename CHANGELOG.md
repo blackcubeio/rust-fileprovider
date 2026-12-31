@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-31
+
+- Documentation: `docs/` for developers and `llm-doc/` for LLMs, shipped in the crate.
+- README: `normalize_path()` refuses a format or a private use character too; the thumbnail of an `avif` is the
+  file as it is stored.
+
 ## [1.2.0] - 2026-12-24
 
 - Derived files: `CacheFile::filetype_icon(extension)` gives a file type icon — the PNG of the extension, the one of
